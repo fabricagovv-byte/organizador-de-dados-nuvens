@@ -1,0 +1,130 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Foco Amazonia video</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#0C261C;--cream:#F3ECD9;--muted:#B9C7B4;--lima:#A7D129;--ambar:#F2A541;--rio:#4FC3D9;--fogo:#F2583E;--acai:#D3609E;--line:rgba(167,209,41,.25)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:Poppins,sans-serif;color:var(--cream)}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(900px 900px at 80% 10%,#1C5A3C,transparent 60%),radial-gradient(900px 900px at 0% 100%,#0F3B2B,transparent 65%),var(--bg)}
+.sc{position:absolute;inset:0;opacity:0}
+.H{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:1.02}
+.big{font-family:Anton,Impact,sans-serif;line-height:.95}
+.img{position:absolute;background-size:cover;background-position:center}
+.real{position:absolute;font-family:'IBM Plex Mono',monospace;font-size:24px;background:var(--fogo);color:#fff;padding:8px 16px;border-radius:10px;letter-spacing:.06em}
+.cap{font-family:'IBM Plex Mono',monospace;font-size:24px;color:var(--muted)}
+.card{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:28px}
+.logo{position:absolute;left:60px;top:60px;background:#fff;border-radius:16px;padding:12px 18px;z-index:9}.logo img{height:56px;display:block}
+#bar{position:absolute;left:0;bottom:0;height:10px;background:var(--lima);z-index:9}
+.t{position:absolute;left:80px;right:80px}
+</style></head><body><div id="st">
+<div class="logo"><img src="%LOGO%" alt="DigitalGov"></div>
+
+<!-- 1 -->
+<div class="sc" id="s1"><div class="img" id="s1i" style="inset:0;background-image:url(%SAT%)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,18,.5),rgba(8,24,18,0) 30%,rgba(8,24,18,.8) 65%,rgba(8,24,18,.97))"></div>
+<span class="real" style="right:60px;top:74px">IMAGEM REAL · NASA</span>
+<div class="t" style="bottom:260px"><p class="H" id="s1a" style="font-size:96px">Essa é a Amazônia<br>vista do espaço</p>
+<p class="H" id="s1b" style="font-size:150px;color:var(--fogo);margin-top:30px">Cada ponto<br>vermelho<br>é fogo</p></div>
+<p class="cap t" style="bottom:120px">Satélite NOAA-20 · 8 de setembro de 2024</p></div>
+
+<!-- 2 contador + barras -->
+<div class="sc" id="s2"><div class="t" style="top:230px"><p class="H" style="font-size:64px;color:var(--muted)">Em 2024 os satélites<br>contaram</p>
+<p class="big" id="cnt" style="font-size:250px;color:var(--fogo);margin-top:20px">0</p>
+<p class="H" style="font-size:70px">focos de fogo<br><span style="color:var(--ambar)">na Amazônia</span></p></div>
+<div class="t card" style="top:1080px;height:640px;padding:40px 40px 30px"><p class="cap" style="color:var(--lima)">FOCOS DE FOGO POR ANO (MIL)</p>
+<div id="bars" style="display:flex;align-items:flex-end;gap:26px;height:470px;margin-top:20px"></div></div></div>
+
+<!-- 3 ceara + rosca -->
+<div class="sc" id="s3"><div class="t" style="top:240px"><p class="H" style="font-size:70px;color:var(--muted)">Queimou uma área</p>
+<p class="H" style="font-size:150px;color:var(--ambar)">maior que<br>o Ceará</p>
+<p style="font-size:40px;margin-top:24px">15,6 milhões de hectares em um ano</p></div>
+<svg class="t" style="top:960px;left:140px" width="800" height="800" viewBox="0 0 800 800"><circle cx="400" cy="400" r="300" fill="none" stroke="rgba(243,236,217,.12)" stroke-width="90"/>
+<circle id="ring" cx="400" cy="400" r="300" fill="none" stroke="#F2583E" stroke-width="90" stroke-dasharray="0 1885" transform="rotate(-90 400 400)" stroke-linecap="butt"/>
+<text id="pct" x="400" y="420" text-anchor="middle" font-family="Anton" font-size="170" fill="#F3ECD9">0%</text>
+<text x="400" y="490" text-anchor="middle" font-family="Poppins" font-size="30" fill="#B9C7B4">de tudo que queimou</text><text x="400" y="530" text-anchor="middle" font-family="Poppins" font-size="30" fill="#B9C7B4">no Brasil</text></svg></div>
+
+<!-- 4 espinha -->
+<div class="sc" id="s4"><div class="t" style="top:210px"><p class="H" style="font-size:110px">E tem mais:<br><span style="color:var(--ambar)">derrubada</span></p></div>
+<div class="img" id="s4i" style="left:80px;right:80px;top:520px;height:700px;border-radius:28px;background-image:url(%FISH%)"></div>
+<span class="real" style="left:100px;top:540px">IMAGEM REAL · RONDÔNIA</span>
+<div class="t" style="top:1290px"><p style="font-size:38px;line-height:1.35">Cada risco marrom é uma estrada aberta na mata. O verde-escuro é a floresta que sobrou.</p>
+<div class="card" style="margin-top:40px;padding:36px 40px;display:flex;align-items:center;gap:36px"><p class="big" id="campos" style="font-size:170px;color:var(--lima)">0</p>
+<p style="font-size:40px;line-height:1.25"><b>campos de futebol</b><br>de floresta por minuto</p></div></div></div>
+
+<!-- 5 antes depois -->
+<div class="sc" id="s5"><div class="t" style="top:210px"><p class="H" style="font-size:96px">Mesmo lugar,<br><span style="color:var(--rio)">um ano depois</span></p></div>
+<div style="position:absolute;left:80px;right:80px;top:520px;height:820px;border-radius:28px;overflow:hidden">
+<div class="img" style="inset:0;background-image:url(%F25%)"></div>
+<div id="wipe" style="position:absolute;left:0;top:0;bottom:0;width:100%;overflow:hidden"><div class="img" style="left:0;top:0;bottom:0;width:920px;background-image:url(%F24%)"></div></div>
+<div id="wl" style="position:absolute;top:0;bottom:0;width:8px;background:#fff;left:100%"></div>
+<span class="real" style="left:20px;top:20px">2024 · FUMAÇA</span><span class="real" style="right:20px;top:20px;background:#3a8d2f">2025 · CÉU LIMPO</span></div>
+<div class="t" style="top:1400px"><p style="font-size:40px;line-height:1.35">Em 2025 choveu mais e o fogo caiu <b style="color:var(--lima)">80%</b>.</p>
+<p class="H" style="font-size:80px;color:var(--fogo);margin-top:26px">Foi sorte.<br>A seca volta.</p></div></div>
+
+<!-- 6 como funciona -->
+<div class="sc" id="s6"><div class="t" style="top:210px"><p class="H" style="font-size:110px">A solução:<br><span style="color:var(--lima)">Foco Amazônia</span></p>
+<p style="font-size:40px;margin-top:20px;color:var(--muted)">Funciona em 3 passos</p></div>
+<div id="steps" class="t" style="top:720px"></div>
+<div id="dot" style="position:absolute;left:190px;width:40px;height:40px;border-radius:50%;background:var(--fogo);box-shadow:0 0 50px var(--fogo)"></div></div>
+
+<!-- 7 celular -->
+<div class="sc" id="s7"><div class="t" style="top:200px"><p class="H" style="font-size:100px">O aviso chega<br><span style="color:var(--ambar)">no celular</span></p></div>
+<div style="position:absolute;left:250px;top:560px;width:580px;height:1100px;border-radius:70px;background:#0a0f0d;border:14px solid #222;overflow:hidden">
+<div style="background:#1f2c34;height:120px;display:flex;align-items:center;padding:0 30px;gap:20px"><div style="width:64px;height:64px;border-radius:50%;background:var(--lima)"></div><div><p style="font-weight:700;font-size:28px">Alerta Foco Amazônia</p><p style="font-size:20px;color:#9ab">online</p></div></div>
+<div id="msgs" style="padding:30px 24px;display:grid;gap:22px"></div></div></div>
+
+<!-- 8 tempo -->
+<div class="sc" id="s8"><div class="t" style="top:220px"><p class="H" style="font-size:100px">Quanto antes,<br><span style="color:var(--lima)">menor o fogo</span></p></div>
+<div class="t card" style="top:640px;padding:50px 50px 60px">
+<p style="font-size:38px;font-weight:700">Hoje, sem sistema</p><p class="cap">o fogo é notado quando a fumaça chega</p>
+<div style="height:90px;background:rgba(255,255,255,.08);border-radius:14px;margin-top:20px;overflow:hidden"><div id="b1" style="height:100%;width:0;background:var(--fogo);border-radius:14px;display:flex;align-items:center;justify-content:flex-end;padding-right:24px;font-family:Anton;font-size:46px">HORAS OU DIAS</div></div>
+<p style="font-size:38px;font-weight:700;margin-top:60px">Com o Foco Amazônia</p><p class="cap">o satélite manda sinal a cada 10 minutos</p>
+<div style="height:90px;background:rgba(255,255,255,.08);border-radius:14px;margin-top:20px;overflow:hidden"><div id="b2" style="height:100%;width:0;background:var(--lima);border-radius:14px"></div></div>
+<p id="b2t" class="big" style="font-size:60px;color:var(--lima);margin-top:16px">10 MINUTOS</p></div>
+<p class="t" style="top:1560px;font-size:42px;line-height:1.35">Fogo pequeno se apaga com uma equipe. <b>Fogo grande queima por semanas.</b></p></div>
+
+<!-- 9 fim -->
+<div class="sc" id="s9"><div class="img" id="s9i" style="inset:0;background-image:url(%AGORA%)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,18,.4),rgba(8,24,18,.95) 60%)"></div>
+<span class="real" style="right:60px;top:74px">24/11/2026 · PARÁ</span>
+<div class="t" style="bottom:240px"><p class="H" style="font-size:90px">O satélite<br>já vê o fogo.</p>
+<p class="H" style="font-size:130px;color:var(--lima);margin-top:20px">A gente<br>avisa.</p>
+<p style="font-size:40px;margin-top:40px">Foco Amazônia · DigitalGov</p></div>
+<p class="cap t" style="bottom:110px">Fontes: INPE, MapBiomas, PRODES, NASA</p></div>
+<div id="bar"></div></div>
+<script>
+const D=56, $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=x=>1-Math.pow(1-cl(x),3), io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const SC=[['s1',0,7],['s2',7,15],['s3',15,21.5],['s4',21.5,28.5],['s5',28.5,35],['s6',35,42],['s7',42,48],['s8',48,52.5],['s9',52.5,56]];
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+const anos=[[2019,89.2],[2020,103.2],[2021,75.1],[2022,115.0],[2023,98.6],[2024,137.5]];
+$('bars').innerHTML=anos.map(([a,v],i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><span id="bv${i}" style="font-family:Anton;font-size:40px">${String(v).replace('.',',')}</span><div id="bb${i}" style="width:100%;height:0;background:${a==2024?'#F2583E':'rgba(243,236,217,.35)'};border-radius:10px 10px 0 0;margin-top:8px"></div><span style="font-size:30px;margin-top:10px;font-weight:700">${a}</span></div>`).join('');
+const passos=[['1','O satélite vê o fogo','de dia e de noite, a cada 10 minutos','#F2A541'],['2','O sistema confere','é fogo de verdade? está perto de quem?','#4FC3D9'],['3','O celular avisa','brigada, prefeitura e comunidade','#A7D129']];
+$('steps').innerHTML=passos.map(([n,a,b,c],i)=>`<div id="st${i}" class="card" style="display:flex;gap:40px;align-items:center;padding:40px 44px;margin-bottom:60px;opacity:0"><span class="big" style="font-size:120px;color:${c};width:90px">${n}</span><div><p style="font-size:48px;font-weight:800">${a}</p><p style="font-size:32px;color:#B9C7B4;margin-top:6px">${b}</p></div></div>`).join('');
+const MS=[['⚠️ ALERTA: fogo a 3 km da comunidade São José','#5b2a22'],['📍 Local no mapa · foco ativo há 40 min','#1f3a2c'],['🚒 Brigada 2 a caminho. Chegada em 25 min','#1f3a2c'],['✅ Fogo controlado. Área: 2 hectares','#2c4a1f']];
+$('msgs').innerHTML=MS.map(([m,c],i)=>`<div id="m${i}" style="background:${c};padding:24px 26px;border-radius:22px;font-size:30px;line-height:1.35;opacity:0">${m}</div>`).join('');
+function render(t){
+ for(const [id,a,b] of SC){const s=$(id);let o=cl((t-a)/.45)*cl((b-t)/.45);if(id=='s1')o=cl((b-t)/.45);if(id=='s9')o=cl((t-a)/.45);s.style.opacity=o;s.style.display=o>0?'block':'none';}
+ $('bar').style.width=(t/D*100)+'%';
+ // s1
+ $('s1i').style.transform=`scale(${1.25-0.2*cl(t/7)})`; $('s1a').style.opacity=ease((t-.3)/.8); $('s1b').style.opacity=ease((t-2.6)/.6); $('s1b').style.transform=`translateY(${40*(1-ease((t-2.6)/.6))}px)`;
+ // s2
+ let p=ease((t-7.6)/2.4); $('cnt').textContent=fmt(137500*p);
+ anos.forEach(([a,v],i)=>{const q=ease((t-9.4-i*.35)/.8);$('bb'+i).style.height=(v/140*390*q)+'px';$('bv'+i).style.opacity=q;});
+ // s3
+ let r=ease((t-16.6)/2); $('ring').setAttribute('stroke-dasharray',`${1885*.52*r} 1885`); $('pct').textContent=Math.round(52*r)+'%';
+ // s4
+ $('s4i').style.transform=`scale(${1.12-0.12*cl((t-21.5)/7)})`; $('campos').textContent=(1.5*ease((t-24.5)/1.6)).toFixed(1).replace('.',',');
+ // s5
+ let w=io((t-30.2)/2.6); $('wipe').style.width=(100-100*w)+'%'; $('wl').style.left=(100-100*w)+'%';
+ // s6
+ passos.forEach((_,i)=>{const q=ease((t-36-i*1.4)/.6);$('st'+i).style.opacity=q;$('st'+i).style.transform=`translateX(${-60*(1-q)}px)`});
+ let dp=cl((t-36.2)/5); $('dot').style.top=(720+80+dp*2*390)+'px'; $('dot').style.opacity=0;
+ // s7
+ MS.forEach((_,i)=>{const q=ease((t-42.6-i*1.2)/.5);$('m'+i).style.opacity=q;$('m'+i).style.transform=`translateY(${30*(1-q)}px)`});
+ // s8
+ $('b1').style.width=(100*ease((t-48.6)/1.4))+'%'; $('b2').style.width=(4*ease((t-49.8)/.6))+'%'; $('b2t').style.opacity=ease((t-50.2)/.5);
+ // s9
+ $('s9i').style.transform=`scale(${1+0.12*cl((t-52.5)/3.5)})`;
+}
+render(0);
+</script></body></html>
