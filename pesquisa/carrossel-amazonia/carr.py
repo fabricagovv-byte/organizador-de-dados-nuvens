@@ -1,118 +1,103 @@
-import base64, io
-from PIL import Image
-F='/home/user/organizador-de-dados-nuvens/pesquisa/fotos-amazonia/'
-def img(n, w=1080):
-    im=Image.open(F+n).convert('RGB'); im.thumbnail((w*1.4, w*1.8)); b=io.BytesIO(); im.save(b,'JPEG',quality=82)
-    return 'data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
+import base64
 LOGO='data:image/png;base64,'+base64.b64encode(open('../cards/logo.png','rb').read()).decode()
-CSS='''<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap"><style>
-:root{--paper:#F7F8FC;--grid:rgba(36,48,94,.05);--navy:#2F3C60;--ink:#1C2440;--muted:#5D6580;--ciano:#1BA6E0;--mag:#E6197F;--lar:#F7941D;--verde:#7CB342;--roxo:#8E44AD;--soft:#E8ECF6;
---fh:"Anton",Impact,sans-serif;--fb:"Poppins",Arial,sans-serif;--fm:"IBM Plex Mono",monospace}
-@page{size:1080px 1350px;margin:0}*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--fb);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.p{display:flex;flex-direction:column;width:1080px;height:1350px;position:relative;overflow:hidden;break-after:page;background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:36px 36px;padding:130px 72px 0}
-.H{font-family:var(--fh);font-weight:400;text-transform:uppercase;line-height:1.02}
-.mos{position:absolute;left:0;right:0;top:0;height:12px;display:flex}.mos i{flex:1}
-.top{position:absolute;left:72px;right:72px;top:40px;display:flex;justify-content:space-between;align-items:center}.top img{height:52px}
-.top span{font-family:var(--fm);font-size:15px;letter-spacing:.12em;color:var(--muted)}
-.foot{position:absolute;left:72px;right:72px;bottom:38px;display:flex;justify-content:space-between;font-size:15px;color:var(--muted)}
-.card{background:#fff;border-radius:20px;box-shadow:0 14px 34px -22px rgba(36,48,94,.5);border:1px solid rgba(36,48,94,.07);padding:26px 30px}
-.num{font-family:var(--fh);line-height:.95}
-.eb{font-family:var(--fm);font-size:17px;letter-spacing:.14em;text-transform:uppercase}
-.ph{position:absolute;inset:0;background-size:cover;background-position:center}
-.chip{display:inline-block;font-weight:700;font-size:17px;padding:7px 16px;border-radius:999px;color:#fff}
-.sw{font-family:var(--fm);font-size:16px;color:var(--muted);position:absolute;right:72px;bottom:38px}
+# padrão de rios/curvas de nível em SVG, sem fotos
+def rios(op=.10):
+    paths=''.join(f'<path d="M-50 {y} C 250 {y-90}, 420 {y+110}, 700 {y-20} S 1000 {y+60}, 1150 {y-40}" fill="none" stroke="#A7D129" stroke-opacity="{op}" stroke-width="2"/>' for y in range(80,1400,70))
+    return 'data:image/svg+xml;base64,'+base64.b64encode(f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350">{paths}</svg>'.encode()).decode()
+BG=rios()
+def folha(c,s,rot,x,y,op=.9):
+    return f'<svg style="position:absolute;left:{x}px;top:{y}px;transform:rotate({rot}deg);opacity:{op}" width="{s}" height="{s*1.6}" viewBox="0 0 100 160"><path d="M50 5 C 95 40, 95 110, 50 155 C 5 110, 5 40, 50 5Z" fill="{c}"/><path d="M50 15 L50 150" stroke="#0B2219" stroke-width="3" stroke-opacity=".5"/>' + ''.join(f'<path d="M50 {y2} L{x2} {y2-22}" stroke="#0B2219" stroke-width="2" stroke-opacity=".4"/>' for y2,x2 in [(50,78),(50,22),(85,82),(85,18),(118,76),(118,24)]) + '</svg>'
+CSS=f'''<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap"><style>
+:root{{--bg:#0C261C;--bg2:#123A2A;--cream:#F3ECD9;--muted:#B9C7B4;--lima:#A7D129;--ambar:#F2A541;--rio:#4FC3D9;--acai:#D3609E;--fogo:#F2583E;--line:rgba(167,209,41,.22);
+--fh:"Anton",Impact,sans-serif;--fb:"Poppins",Arial,sans-serif;--fm:"IBM Plex Mono",monospace}}
+@page{{size:1080px 1350px;margin:0}}*{{box-sizing:border-box;margin:0;padding:0}}
+body{{font-family:var(--fb);color:var(--cream);-webkit-print-color-adjust:exact;print-color-adjust:exact;background:var(--bg)}}
+.p{{width:1080px;height:1350px;position:relative;overflow:hidden;break-after:page;display:flex;flex-direction:column;padding:140px 72px 110px;
+ background:radial-gradient(900px 700px at 85% 10%,#1C5A3C 0%,transparent 60%),radial-gradient(800px 700px at 0% 100%,#0F3B2B 0%,transparent 65%),url({BG}),var(--bg)}}
+.in{{flex:1;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:2}}
+.H{{font-family:var(--fh);font-weight:400;text-transform:uppercase;line-height:1.02}}
+.top{{position:absolute;left:72px;right:72px;top:44px;display:flex;justify-content:space-between;align-items:center;z-index:3}}
+.logo{{background:#fff;border-radius:14px;padding:9px 14px;display:inline-flex}}.logo img{{height:44px}}
+.top span{{font-family:var(--fm);font-size:16px;letter-spacing:.14em;color:var(--lima)}}
+.foot{{position:absolute;left:72px;right:72px;bottom:42px;display:flex;justify-content:space-between;font-size:16px;color:var(--muted);z-index:3}}
+.card{{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:22px;padding:28px 32px;backdrop-filter:blur(2px)}}
+.num{{font-family:var(--fh);line-height:.95}}
+.eb{{font-family:var(--fm);font-size:18px;letter-spacing:.14em;text-transform:uppercase}}
+.chip{{display:inline-block;font-weight:700;font-size:19px;padding:8px 18px;border-radius:999px;color:#0C261C}}
+.lab{{font-size:22px;margin-top:12px;line-height:1.38;color:var(--cream)}}
+.dark{{background:var(--lima);color:#0C261C;border:0}}
 </style>'''
-MOS='<div class="mos">'+''.join(f'<i style="background:{c}"></i>' for c in ['#1BA6E0','#2F3C60','#E6197F','#F7941D','#7CB342','#8E44AD','#1BA6E0','#F7941D','#E6197F','#7CB342'])+'</div>'
 T=10; P=[]
-FOT={2:'foto-011.jpg',3:'foto-029.jpg',5:'foto-006.jpg',6:'foto-034.jpg',7:'foto-043.jpg',8:'foto-025.jpg',9:'foto-039.jpg'}
-def pg(i, rot, inner, src=''):
-    ph = f'<div style="flex:1;min-height:0;margin:26px 0 92px;border-radius:22px;background:url({img(FOT[i])}) center/cover"></div>' if i in FOT else ''
-    return f'<section class="p">{MOS}<div class="top"><img src="{LOGO}" alt="DigitalGov"><span>{rot}</span></div><div>{inner}</div>{ph}<div class="foot"><span>{src}</span><span>{i:02d}/{T} · arraste →</span></div></section>'
-def big(n, lab, cor='var(--navy)', size=88):
-    return f'<div class="card"><p class="num" style="font-size:{size}px;color:{cor}">{n}</p><p style="font-size:20px;margin-top:10px;line-height:1.35">{lab}</p></div>'
+def pg(i, rot, inner, src='', deco=''):
+    return f'<section class="p">{deco}<div class="top"><span class="logo"><img src="{LOGO}" alt="DigitalGov"></span><span>{rot}</span></div><div class="in">{inner}</div><div class="foot"><span>{src}</span><span>{i:02d}/{T} · arraste →</span></div></section>'
+def big(n, lab, cor, size=96):
+    return f'<div class="card"><p class="num" style="font-size:{size}px;color:{cor}">{n}</p><p class="lab">{lab}</p></div>'
+def tit(a,b,cor,size=108): return f'<h2 class="H" style="font-size:{size}px;margin-top:18px">{a}<br><span style="color:{cor}">{b}</span></h2>'
 # 1 capa
-P.append(f'''<section class="p" style="padding:0"><div class="ph" style="background-image:url({img("foto-000.jpg")})"></div>
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,22,48,.55) 0%,rgba(14,22,48,.1) 35%,rgba(14,22,48,.85) 72%,rgba(14,22,48,.96) 100%)"></div>{MOS}
-<div style="position:absolute;left:72px;top:56px;background:#fff;border-radius:16px;padding:12px 18px"><img src="{LOGO}" style="height:58px" alt="DigitalGov"></div>
-<div style="position:absolute;left:72px;right:72px;bottom:120px;color:#fff">
-<p class="eb" style="color:#7FD3F5">Pesquisa · tecnologia · Amazônia</p>
-<h1 class="H" style="font-size:132px;margin-top:22px">4 pesquisas<br><span style="color:var(--ciano)">para salvar</span><br>a Amazônia</h1>
-<p style="font-size:27px;margin-top:26px;line-height:1.4;max-width:880px">Fogo, malária, dados confiáveis e saúde da floresta. O que descobrimos e como a tecnologia pode ajudar.</p></div>
-<p style="position:absolute;right:72px;bottom:44px;color:#fff;font-family:var(--fm);font-size:17px">arraste →</p></section>''')
-# 2 problema
-P.append(pg(2,'O PROBLEMA',f'''<p class="eb" style="color:var(--mag)">O que está em jogo</p>
-<h2 class="H" style="font-size:96px;color:var(--navy);margin-top:14px">A floresta<br><span style="color:var(--mag)">pede socorro</span></h2>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px">
-{big("137,5 mil","focos de calor na Amazônia em 2024, o maior número em 17 anos","var(--lar)")}
-{big("15,6 mi ha","queimados em 2024: 52% de toda a área queimada do Brasil","var(--mag)")}
-{big("5.796 km²","de floresta desmatada entre ago/2024 e jul/2025","var(--navy)")}
-{big("209 botos","mortos no Lago Tefé (AM) na seca de 2023, com a água acima de 40 °C","var(--ciano)")}</div>
-<div class="card" style="margin-top:18px;background:var(--navy);color:#fff"><p style="font-size:22px;line-height:1.45">Em 2025 os focos caíram cerca de 80% com o clima mais úmido. <b>O risco volta na próxima seca forte.</b> Prevenção não pode depender da sorte.</p></div>''','Fontes: INPE, MapBiomas, PRODES'))
-# 3 foco
-mods=[('Sinais de calor','focos de vários satélites a cada 10 min','var(--lar)'),('Desmatamento','corte e degradação, até sob nuvens com radar','var(--mag)'),('Fauna','risco de mortandade em rios e lagos na seca','var(--ciano)'),('Teste de Terra','saúde do solo e da vegetação ao longo do tempo','var(--verde)'),('Alertas','WhatsApp e SMS para brigadas e comunidades','var(--roxo)'),('CRM ambiental','cada ocorrência com dono, prazo e histórico','var(--navy)')]
-P.append(pg(3,'PESQUISA 1 DE 4',f'''<span class="chip" style="background:var(--lar)">Pesquisa 1 · Fogo e desmatamento</span>
-<h2 class="H" style="font-size:100px;color:var(--navy);margin-top:22px">Sistema<br><span style="color:var(--lar)">Foco Amazônia</span></h2>
-<p style="font-size:24px;margin-top:18px;line-height:1.4">Fogo, desmatamento, fauna e saúde da terra em um só painel.</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px">{"".join(f'<div class="card" style="border-left:10px solid {c};padding:22px 26px"><p style="font-size:25px;font-weight:800;color:{c}">{t}</p><p style="font-size:18px;margin-top:6px;color:var(--muted)">{d}</p></div>' for t,d,c in mods)}</div>''','Proposta DigitalGov · novembro de 2026'))
-# 4 como ajuda foco
-P.append(f'''<section class="p" style="padding:0"><div class="ph" style="background-image:url({img("foto-040.jpg")});height:560px;bottom:auto"></div>{MOS}
-<div style="position:absolute;left:72px;top:46px;background:#fff;border-radius:14px;padding:10px 16px"><img src="{LOGO}" style="height:46px" alt="DigitalGov"></div>
-<div style="position:absolute;left:72px;right:72px;top:520px">
-<div class="card" style="padding:34px 36px"><p class="eb" style="color:var(--lar)">Como ajuda a Amazônia</p>
-<h2 class="H" style="font-size:70px;color:var(--navy);margin-top:12px">Avisar antes<br>de virar incêndio</h2>
-<div style="display:grid;gap:14px;margin-top:24px;font-size:21px;line-height:1.4">
-<p><b style="color:#C8A400">● Atenção</b> · mais de 10 dias sem chuva e umidade abaixo de 30%</p>
-<p><b style="color:var(--lar)">● Alerta</b> · fogo a menos de 5 km de comunidade, reserva ou lavoura</p>
-<p><b style="color:#E53935">● Emergência</b> · foco ativo há mais de 24 horas e crescendo</p></div>
-<p style="font-size:20px;margin-top:22px;color:var(--muted)">A brigada recebe no celular, o caso vira ficha com responsável e prazo, e a fauna dos rios ganha alerta nas secas.</p></div></div>
-<div class="foot"><span>Níveis de alerta do Sistema Foco Amazônia</span><span>04/{T} · arraste →</span></div></section>''')
-# 5 malaria
-P.append(pg(5,'PESQUISA 2 DE 4',f'''<span class="chip" style="background:var(--verde)">Pesquisa 2 · Saúde</span>
-<h2 class="H" style="font-size:100px;color:var(--navy);margin-top:22px">Malária<br><span style="color:var(--verde)">no Amapá</span></h2>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px">
-{big("112.204","casos no Amapá de 2014 a 2024","var(--navy)")}
-{big("91%","por P. vivax, que volta meses depois se o tratamento não for completo","var(--verde)")}
-{big("6.413","casos em 2024, o dobro de 2022","var(--mag)")}
-{big("−82%","em Macapá entre 2024 e 2025: ação organizada funciona","var(--ciano)")}</div>
-<div class="card" style="margin-top:18px"><p style="font-size:21px;line-height:1.45"><b>Onde começar:</b> Calçoene, Mazagão e Santana somam 44% dos casos. Garimpo, roça e beira de rio são as causas locais.</p></div>''','SIVEP-Malária via Oliveira et al. (2025); Prefeitura de Macapá'))
-# 6 como ajuda malaria
-P.append(pg(6,'COMO A TECNOLOGIA AJUDA',f'''<p class="eb" style="color:var(--verde)">Malária · o achado que muda tudo</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px">
-{big("88%","dos casos só foram achados porque a pessoa procurou o posto","var(--navy)",120)}
-{big("12%","vieram de busca ativa da equipe de saúde","var(--verde)",120)}</div>
-<h2 class="H" style="font-size:66px;color:var(--navy);margin-top:36px">Ir até quem<br><span style="color:var(--verde)">não chega ao posto</span></h2>
-<div style="display:grid;gap:14px;margin-top:26px">
-{"".join(f'<div class="card" style="display:flex;gap:22px;align-items:center;padding:20px 26px"><span class="num" style="font-size:52px;color:var(--verde);width:60px">{k}</span><p style="font-size:21px;line-height:1.4">{t}</p></div>' for k,t in [(1,"Mapa de casos por garimpo, roça e aldeia para guiar a busca ativa"),(2,"App offline para o agente registrar teste e tratamento na mata"),(3,"Lembrete por WhatsApp até o fim do tratamento do vivax")])}</div>''','Pesquisa Malária no Amapá · plano ibradep'))
-# 7 para
-P.append(pg(7,'PESQUISA 3 DE 4',f'''<span class="chip" style="background:var(--ciano)">Pesquisa 3 · Cruzamento de dados</span>
-<h2 class="H" style="font-size:100px;color:var(--navy);margin-top:22px">Pará<br><span style="color:var(--ciano)">Vivo</span></h2>
-<p style="font-size:23px;margin-top:14px;line-height:1.4">Malária da Sespa × focos de calor da NASA × mapa do IBGE, município por município.</p>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:32px">
-{big("−28%","casos de malária em 2025 (17.514)","var(--ciano)",72)}
-{big("39%","dos casos vêm do garimpo","var(--lar)",72)}
-{big("−8%","foi a queda nas aldeias, contra −30% no garimpo","var(--mag)",72)}</div>
-<div class="card" style="margin-top:18px;background:var(--navy);color:#fff"><p class="eb" style="color:#7FD3F5">O que o cruzamento mostrou</p><p style="font-size:23px;margin-top:10px;line-height:1.45">Jacareacanga e Itaituba concentram 67,5% dos casos. <b>As terras indígenas ficaram para trás</b> e precisam de ação própria, com DSEI, lideranças e agentes indígenas.</p></div>''','Sespa, Boletim nº 12/2025; NASA FIRMS; IBGE'))
-# 8 fonte
-P.append(pg(8,'PESQUISA 4 DE 4',f'''<span class="chip" style="background:var(--roxo)">Pesquisa 4 · Informação confiável</span>
-<h2 class="H" style="font-size:100px;color:var(--navy);margin-top:22px">Fonte<br><span style="color:var(--roxo)">Brasil</span></h2>
-<p style="font-size:23px;margin-top:14px;line-height:1.4">Só fontes verificadas, cruzadas e entregues prontas.</p>
-<div style="display:grid;gap:14px;margin-top:30px">
-{"".join(f'<div class="card" style="border-left:10px solid var(--roxo);padding:20px 26px"><p style="font-size:24px;font-weight:800">{t}</p><p style="font-size:18px;color:var(--muted);margin-top:4px">{d}</p></div>' for t,d in [("Dados oficiais primeiro","IBGE, INPE, DataSUS, ANA, PNCP e diários oficiais como prova principal"),("Detector de boatos","checa o que viraliza sobre queimadas e saúde antes de virar pânico"),("Dossiê do município","indicadores, contratos, notícias e pesquisas em um só lugar"),("Liga com o Foco Amazônia","o alerta de fogo chega junto com a informação confiável")])}</div>''','Proposta DigitalGov · novembro de 2026'))
-# 9 juntas
-steps=[('Satélite e dados','INPE, NASA, Sespa, IBGE','var(--lar)'),('Cruzamento e IA','onde olhar primeiro','var(--ciano)'),('Alerta no celular','brigada, saúde, prefeitura','var(--mag)'),('Ação no campo','registrada com prazo e dono','var(--verde)'),('Resultado medido','menos fogo, menos malária','var(--navy)')]
-P.append(pg(9,'JUNTAS',f'''<p class="eb" style="color:var(--mag)">As 4 pesquisas juntas</p>
-<h2 class="H" style="font-size:92px;color:var(--navy);margin-top:14px">Do satélite<br><span style="color:var(--mag)">ao resultado</span></h2>
-<div style="display:grid;gap:12px;margin-top:34px">{"".join(f'<div class="card" style="display:grid;grid-template-columns:70px 1fr;gap:20px;align-items:center;padding:18px 26px"><span class="num" style="font-size:56px;color:{c}">{k+1}</span><div><p style="font-size:25px;font-weight:800">{t}</p><p style="font-size:18px;color:var(--muted)">{d}</p></div></div>' for k,(t,d,c) in enumerate(steps))}</div>
-<p style="font-size:21px;margin-top:22px;line-height:1.45">Fogo e malária andam juntos: <b>garimpo e desmatamento</b> aparecem nas duas pesquisas. Um painel só economiza tempo e dinheiro público.</p>'''))
-# 10 cta
-P.append(f'''<section class="p" style="padding:0"><div class="ph" style="background-image:url({img("foto-026.jpg")})"></div>
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,22,48,.2) 0%,rgba(14,22,48,.92) 60%)"></div>{MOS}
-<div style="position:absolute;left:72px;right:72px;bottom:110px;color:#fff">
-<div style="display:inline-block;background:#fff;border-radius:16px;padding:12px 18px"><img src="{LOGO}" style="height:64px" alt="DigitalGov"></div>
-<h2 class="H" style="font-size:104px;margin-top:34px">Tecnologia<br><span style="color:var(--ciano)">a serviço</span><br>da floresta</h2>
-<p style="font-size:26px;margin-top:22px;line-height:1.45">Levamos estes sistemas para estados, municípios e consórcios da Amazônia. Salve, compartilhe e fale com a DigitalGov.</p>
-<p style="font-family:var(--fm);font-size:18px;margin-top:22px;color:#7FD3F5">DigitalGov Tecnologia da Informação</p></div>
-<p style="position:absolute;right:72px;bottom:44px;color:#fff;font-family:var(--fm);font-size:16px">10/{T}</p></section>''')
-open('carrossel.html','w').write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>4 Pesquisas Amazônia</title>'+CSS+'</head><body>'+''.join(P)+'</body></html>')
+deco = folha('#A7D129',260,-28,760,120,.95)+folha('#2E7D4F',220,18,880,330,.9)+folha('#4FC3D9',150,-60,690,420,.85)+folha('#F2A541',120,40,950,90,.9)
+P.append(f'''<section class="p">{deco}<div class="top"><span class="logo"><img src="{LOGO}" alt="DigitalGov"></span><span></span></div>
+<div class="in" style="justify-content:flex-end">
+<p class="eb" style="color:var(--lima)">Pesquisa · tecnologia · Amazônia</p>
+<h1 class="H" style="font-size:150px;margin-top:26px">4 pesquisas<br><span style="color:var(--lima)">para salvar</span><br>a Amazônia</h1>
+<p style="font-size:30px;margin-top:30px;line-height:1.4;max-width:900px">Fogo, malária, dados confiáveis e saúde da floresta: o que descobrimos e como a tecnologia pode ajudar.</p>
+<div style="display:flex;gap:12px;margin-top:40px">{"".join(f'<span class="chip" style="background:{c}">{t}</span>' for t,c in [("Fogo","var(--ambar)"),("Malária","var(--lima)"),("Cruzamento de dados","var(--rio)"),("Informação","var(--acai)")])}</div></div>
+<div class="foot"><span>DigitalGov · novembro de 2026</span><span>arraste →</span></div></section>''')
+# 2
+P.append(pg(2,'O PROBLEMA',f'''<div><p class="eb" style="color:var(--fogo)">O que está em jogo</p>{tit("A floresta","pede socorro","var(--fogo)")}</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+{big("137,5 mil","focos de calor na Amazônia em 2024, o maior número em 17 anos","var(--ambar)")}
+{big("15,6 mi ha","queimados em 2024: 52% de toda a área queimada do Brasil","var(--fogo)")}
+{big("5.796 km²","de floresta desmatada entre ago/2024 e jul/2025","var(--lima)")}
+{big("209 botos","mortos no Lago Tefé (AM) na seca de 2023, com a água acima de 40 °C","var(--rio)")}</div>
+<div class="card dark"><p style="font-size:25px;line-height:1.45">Em 2025 os focos caíram cerca de 80% com o clima mais úmido. <b>O risco volta na próxima seca forte.</b> Prevenção não pode depender da sorte.</p></div>''','Fontes: INPE, MapBiomas, PRODES'))
+# 3
+mods=[('Sinais de calor','focos de vários satélites a cada 10 min','var(--ambar)'),('Desmatamento','corte e degradação, até sob nuvens com radar','var(--fogo)'),('Fauna','risco de mortandade em rios e lagos na seca','var(--rio)'),('Teste de Terra','saúde do solo e da vegetação ao longo do tempo','var(--lima)'),('Alertas','WhatsApp e SMS para brigadas e comunidades','var(--acai)'),('CRM ambiental','cada ocorrência com dono, prazo e histórico','var(--cream)')]
+P.append(pg(3,'PESQUISA 1 DE 4',f'''<div><span class="chip" style="background:var(--ambar)">Pesquisa 1 · Fogo e desmatamento</span>{tit("Sistema","Foco Amazônia","var(--ambar)")}
+<p style="font-size:27px;margin-top:18px;line-height:1.4;color:var(--muted)">Fogo, desmatamento, fauna e saúde da terra em um só painel.</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">{"".join(f'<div class="card" style="border-left:10px solid {c};padding:30px 30px"><p style="font-size:29px;font-weight:800;color:{c}">{t}</p><p style="font-size:21px;margin-top:8px;color:var(--muted);line-height:1.35">{d}</p></div>' for t,d,c in mods)}</div>''','Proposta DigitalGov · novembro de 2026'))
+# 4
+niv=[('Atenção','mais de 10 dias sem chuva e umidade do ar abaixo de 30%','#F5D547'),('Alerta','fogo a menos de 5 km de comunidade, reserva ou lavoura','var(--ambar)'),('Emergência','foco ativo há mais de 24 horas e crescendo','var(--fogo)')]
+P.append(pg(4,'COMO AJUDA',f'''<div><p class="eb" style="color:var(--ambar)">Foco Amazônia na prática</p>{tit("Avisar antes","de virar incêndio","var(--ambar)")}</div>
+<div style="display:grid;gap:18px">{"".join(f'<div class="card" style="display:grid;grid-template-columns:64px 1fr;gap:24px;align-items:center"><span style="width:64px;height:64px;border-radius:50%;background:{c};box-shadow:0 0 40px {c}"></span><div><p style="font-size:34px;font-weight:800;color:{c}">{t}</p><p style="font-size:22px;margin-top:4px;line-height:1.35">{d}</p></div></div>' for t,d,c in niv)}</div>
+<div class="card dark"><p style="font-size:25px;line-height:1.45">A brigada recebe no celular, o caso vira ficha com <b>responsável e prazo</b> e a fauna dos rios ganha alerta nas secas.</p></div>''','Níveis de alerta do Sistema Foco Amazônia'))
+# 5
+P.append(pg(5,'PESQUISA 2 DE 4',f'''<div><span class="chip" style="background:var(--lima)">Pesquisa 2 · Saúde</span>{tit("Malária","no Amapá","var(--lima)")}</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+{big("112.204","casos no Amapá de 2014 a 2024","var(--cream)")}
+{big("91%","por P. vivax, que volta meses depois se o tratamento não for completo","var(--lima)")}
+{big("6.413","casos em 2024, o dobro de 2022","var(--fogo)")}
+{big("−82%","em Macapá entre 2024 e 2025: ação organizada funciona","var(--rio)")}</div>
+<div class="card dark"><p style="font-size:25px;line-height:1.45"><b>Onde começar:</b> Calçoene, Mazagão e Santana somam 44% dos casos. Garimpo, roça e beira de rio são as causas locais.</p></div>''','SIVEP-Malária via Oliveira et al. (2025); Prefeitura de Macapá'))
+# 6
+P.append(pg(6,'COMO AJUDA',f'''<div><p class="eb" style="color:var(--lima)">Malária · o achado que muda tudo</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px">{big("88%","dos casos só foram achados porque a pessoa procurou o posto","var(--cream)",132)}{big("12%","vieram de busca ativa da equipe de saúde","var(--lima)",132)}</div></div>
+{tit("Ir até quem","não chega ao posto","var(--lima)",84)}
+<div style="display:grid;gap:16px">{"".join(f'<div class="card" style="display:flex;gap:26px;align-items:center;padding:24px 30px"><span class="num" style="font-size:62px;color:var(--lima);width:64px">{k}</span><p style="font-size:24px;line-height:1.4">{t}</p></div>' for k,t in [(1,"Mapa de casos por garimpo, roça e aldeia para guiar a busca ativa"),(2,"App offline para o agente registrar teste e tratamento na mata"),(3,"Lembrete por WhatsApp até o fim do tratamento do vivax")])}</div>''','Pesquisa Malária no Amapá · plano ibradep'))
+# 7 com gráfico
+loc=[('Garimpo',9748,6842),('Rural',9297,5987),('Área indígena',4703,4330),('Urbana',543,337)]
+bars=''.join(f'<div style="display:grid;grid-template-columns:200px 1fr 170px;gap:16px;align-items:center;margin-top:14px"><span style="font-size:22px;font-weight:700">{n}</span><div><div style="height:16px;width:{a/9748*100:.0f}%;background:rgba(243,236,217,.25);border-radius:0 6px 6px 0"></div><div style="height:22px;margin-top:5px;width:{b/9748*100:.0f}%;background:{"var(--acai)" if "ind" in n else "var(--rio)"};border-radius:0 6px 6px 0"></div></div><span style="font-size:21px;text-align:right">{b:,}'.replace(',','.')+f' <b style="color:{"var(--acai)" if "ind" in n else "var(--lima)"}">{(b/a-1)*100:+.0f}%</b></span></div>' for n,a,b in loc)
+P.append(pg(7,'PESQUISA 3 DE 4',f'''<div><span class="chip" style="background:var(--rio)">Pesquisa 3 · Cruzamento de dados</span>{tit("Pará","Vivo","var(--rio)")}
+<p style="font-size:25px;margin-top:16px;line-height:1.4;color:var(--muted)">Malária da Sespa × focos de calor da NASA × mapa do IBGE, município por município.</p></div>
+<div class="card"><p class="eb" style="color:var(--rio)">Onde a pessoa pega malária · 2024 → 2025</p>{bars}
+<p style="font-size:17px;color:var(--muted);margin-top:14px">Barra clara = 2024 · barra colorida = 2025</p></div>
+<div class="card dark"><p style="font-size:24px;line-height:1.45">Os casos caíram 28%, mas <b>nas aldeias só 8%</b>. Jacareacanga e Itaituba concentram 67,5%. As terras indígenas precisam de ação própria, com DSEI e agentes indígenas.</p></div>''','Sespa, Boletim nº 12/2025; NASA FIRMS; IBGE'))
+# 8
+P.append(pg(8,'PESQUISA 4 DE 4',f'''<div><span class="chip" style="background:var(--acai)">Pesquisa 4 · Informação confiável</span>{tit("Fonte","Brasil","var(--acai)")}
+<p style="font-size:27px;margin-top:16px;line-height:1.4;color:var(--muted)">Só fontes verificadas, cruzadas e entregues prontas.</p></div>
+<div style="display:grid;gap:16px">{"".join(f'<div class="card" style="border-left:10px solid var(--acai)"><p style="font-size:28px;font-weight:800">{t}</p><p style="font-size:21px;color:var(--muted);margin-top:6px;line-height:1.35">{d}</p></div>' for t,d in [("Dados oficiais primeiro","IBGE, INPE, DataSUS, ANA, PNCP e diários oficiais como prova principal"),("Detector de boatos","checa o que viraliza sobre queimadas e saúde antes de virar pânico"),("Dossiê do município","indicadores, contratos, notícias e pesquisas em um só lugar"),("Liga com o Foco Amazônia","o alerta de fogo chega junto com a informação confiável")])}</div>''','Proposta DigitalGov · novembro de 2026'))
+# 9
+steps=[('Satélite e dados','INPE, NASA, Sespa, IBGE','var(--ambar)'),('Cruzamento e IA','onde olhar primeiro','var(--rio)'),('Alerta no celular','brigada, saúde, prefeitura','var(--acai)'),('Ação no campo','registrada com prazo e dono','var(--lima)'),('Resultado medido','menos fogo, menos malária','var(--cream)')]
+P.append(pg(9,'AS 4 JUNTAS',f'''<div><p class="eb" style="color:var(--lima)">As 4 pesquisas juntas</p>{tit("Do satélite","ao resultado","var(--lima)")}</div>
+<div style="display:grid;gap:14px">{"".join(f'<div class="card" style="display:grid;grid-template-columns:80px 1fr;gap:22px;align-items:center;padding:22px 30px"><span class="num" style="font-size:66px;color:{c}">{k+1}</span><div><p style="font-size:29px;font-weight:800">{t}</p><p style="font-size:21px;color:var(--muted)">{d}</p></div></div>' for k,(t,d,c) in enumerate(steps))}</div>
+<div class="card dark"><p style="font-size:24px;line-height:1.45">Fogo e malária andam juntos: <b>garimpo e desmatamento</b> aparecem nas duas pesquisas. Um painel só economiza tempo e dinheiro público.</p></div>'''))
+# 10
+deco = folha('#A7D129',300,24,700,80,.9)+folha('#2E7D4F',230,-20,560,250,.85)+folha('#F2A541',140,60,900,380,.9)+folha('#D3609E',110,-40,960,140,.85)
+P.append(f'''<section class="p">{deco}<div class="top"><span></span><span>{T}/{T}</span></div>
+<div class="in" style="justify-content:flex-end">
+<span class="logo" style="align-self:flex-start;padding:14px 20px"><img src="{LOGO}" alt="DigitalGov" style="height:70px"></span>
+<h2 class="H" style="font-size:128px;margin-top:40px">Tecnologia<br><span style="color:var(--lima)">a serviço</span><br>da floresta</h2>
+<p style="font-size:29px;margin-top:28px;line-height:1.45">Levamos estes sistemas para estados, municípios e consórcios da Amazônia.</p>
+<div class="card dark" style="margin-top:34px"><p style="font-size:27px;font-weight:700">Salve, compartilhe e fale com a DigitalGov.</p></div></div>
+<div class="foot"><span>DigitalGov Tecnologia da Informação</span><span></span></div></section>''')
+open('carrossel2.html','w').write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>4 Pesquisas Amazônia</title>'+CSS+'</head><body>'+''.join(P)+'</body></html>')
 print(len(P))
