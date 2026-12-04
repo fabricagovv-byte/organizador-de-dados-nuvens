@@ -1,0 +1,65 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Floresta drone</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@500;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Poppins,sans-serif;color:#fff}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+.L{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;will-change:transform}
+.H{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:1.02;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.tx{position:absolute;left:70px;right:70px;opacity:0}
+.tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:28px;letter-spacing:.1em;background:rgba(0,0,0,.45);padding:10px 18px;border-radius:10px}
+#hud{position:absolute;inset:0;opacity:0;font-family:'IBM Plex Mono',monospace}
+.cn{position:absolute;width:110px;height:110px;border-color:rgba(255,255,255,.85);border-style:solid;border-width:0}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 25%,rgba(0,0,0,0) 55%,rgba(0,0,0,.75));pointer-events:none}
+#red{position:absolute;inset:0;background:rgba(120,20,0,0);mix-blend-mode:multiply}
+</style></head><body><div id="st">
+<div class="L" id="onca" style="background-image:url(%ONCA%)"></div>
+<div class="L" id="arara" style="background-image:url(%ARARA%)"></div>
+<div class="L" id="preguica" style="background-image:url(%PREGUICA%)"></div>
+<div class="L" id="sapo" style="background-image:url(%SAPO%)"></div>
+<div class="L" id="arara2" style="background-image:url(%ARARA2%)"></div>
+<div class="L" id="copa" style="background-image:url(%COPA%)"></div>
+<div class="L" id="rio" style="background-image:url(%RIO%)"></div>
+<div class="L" id="sat" style="background-image:url(%SAT%)"></div>
+<div class="L" id="fish" style="background-image:url(%FISH%)"></div>
+<div class="L" id="fumaca" style="background-image:url(%FUMACA%)"></div>
+<div id="red"></div><div id="shade"></div>
+<div id="hud">
+ <div class="cn" style="left:60px;top:200px;border-left-width:6px;border-top-width:6px"></div><div class="cn" style="right:60px;top:200px;border-right-width:6px;border-top-width:6px"></div>
+ <div class="cn" style="left:60px;bottom:200px;border-left-width:6px;border-bottom-width:6px"></div><div class="cn" style="right:60px;bottom:200px;border-right-width:6px;border-bottom-width:6px"></div>
+ <div style="position:absolute;left:510px;top:930px;width:60px;height:60px;border:3px solid rgba(255,255,255,.7);border-radius:50%"></div>
+ <p style="position:absolute;left:90px;top:230px;font-size:30px"><span id="rec" style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#f33;margin-right:12px"></span>REC · DRONE</p>
+ <p style="position:absolute;right:90px;top:230px;font-size:30px;text-align:right">ALT <b id="alt" style="font-size:44px">0 m</b></p>
+ <p style="position:absolute;left:90px;bottom:230px;font-size:26px">3°06'S 60°01'O · AMAZÔNIA</p>
+ <p style="position:absolute;right:90px;bottom:230px;font-size:26px" id="vel">▲ SUBINDO</p>
+</div>
+<div class="tx" id="t1" style="bottom:300px"><span class="tag">ONÇA-PINTADA</span><p class="H" style="font-size:120px;margin-top:20px">Essa é a<br>nossa casa</p></div>
+<div class="tx" id="t2" style="bottom:300px"><span class="tag">ARARA-CANINDÉ</span></div>
+<div class="tx" id="t3" style="bottom:300px"><span class="tag">BICHO-PREGUIÇA</span></div>
+<div class="tx" id="t4" style="bottom:300px"><span class="tag">SAPO DA FLORESTA</span></div>
+<div class="tx" id="t5" style="bottom:300px"><span class="tag">ARARA</span><p class="H" style="font-size:96px;margin-top:20px">Milhões de vidas<br>em uma floresta</p></div>
+<div class="tx" id="t6" style="top:380px;text-align:center"><p class="H" style="font-size:86px">Agora vamos<br>subir...</p></div>
+<div class="tx" id="t7" style="bottom:330px"><span class="tag" style="background:#c62">IMAGEM REAL DE SATÉLITE</span><p class="H" style="font-size:84px;margin-top:20px">Lá de cima<br>dá pra ver tudo</p></div>
+<div class="tx" id="t8" style="top:300px"><p class="H" style="font-size:132px;color:#FFB020">O desmatamento</p><p class="H" style="font-size:132px">acaba com<br>o mundo</p><p class="H" style="font-size:132px;color:#FF4B2B">cada vez mais</p></div>
+<div class="tx" id="t9" style="bottom:300px"><div style="background:rgba(0,0,0,.55);border-radius:28px;padding:34px 40px"><p class="H" id="cmp" style="font-size:150px;color:#FFB020">1,5</p><p style="font-size:40px;font-weight:700;line-height:1.25">campo de futebol de floresta<br>derrubado por minuto</p><p style="font-family:'IBM Plex Mono';font-size:22px;color:#ccc;margin-top:14px">PRODES/INPE · ago/2024 a jul/2025</p></div></div>
+<div class="tx" id="t10" style="top:620px;text-align:center"><p class="H" style="font-size:150px">Cuide da<br><span style="color:#A7D129">Amazônia</span></p><p style="font-size:40px;margin-top:30px;font-weight:700">Ela cuida de todo mundo.</p></div>
+</div>
+<script>
+const D=32,$=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+// camadas: [id, início, fim, escala inicial, escala final, origem]
+const LY=[['onca',0,3.2,1.08,1.22,'50% 40%'],['arara',2.8,5.4,1.25,1.08,'45% 50%'],['preguica',5,7.6,1.1,1.28,'60% 40%'],['sapo',7.2,9.8,1.3,1.1,'40% 50%'],['arara2',9.4,12.6,1.1,1.25,'55% 45%'],
+ ['copa',12.2,15.2,2.4,1.0,'50% 50%'],['rio',14.8,18.2,2.6,1.0,'50% 55%'],['sat',17.8,21.8,3.2,1.0,'55% 45%'],['fish',21.4,26.4,1.0,1.35,'50% 50%'],['fumaca',25.9,32,1.25,1.0,'50% 50%']];
+const TX=[['t1',.4,3],['t2',3.2,5.3],['t3',5.6,7.5],['t4',7.8,9.7],['t5',10,12.4],['t6',12.6,14.8],['t7',18.6,21.4],['t8',21.9,26.2],['t9',26.6,29],['t10',29.3,32]];
+function render(t){
+ for(const [id,a,b,s0,s1,o] of LY){const e=$(id);const op=cl((t-a)/.45)*(id=='fumaca'?1:cl((b-t)/.45));e.style.opacity=op;e.style.display=op>0?'block':'none';
+  const p=(t-a)/(b-a);const s=(id=='copa'||id=='rio'||id=='sat')?s0+(s1-s0)*ease(p):s0+(s1-s0)*cl(p);e.style.transformOrigin=o;e.style.transform=`scale(${s})`;}
+ for(const [id,a,b] of TX){const e=$(id);const op=cl((t-a)/.35)*(id=='t10'?1:cl((b-t)/.35));e.style.opacity=op;e.style.transform=`translateY(${(1-ease((t-a)/.5))*40}px)`;}
+ // drone HUD 12.2 a 21.8
+ const hp=cl((t-12.2)/.4)*cl((21.8-t)/.4);$('hud').style.opacity=hp;
+ const ap=ease((t-12.4)/9.2);const alt=ap<.5?ap*2*1200:1200+Math.pow((ap-.5)*2,3)*(820000-1200);
+ $('alt').textContent=alt<1000?Math.round(alt)+' m':(alt/1000).toLocaleString('pt-BR',{maximumFractionDigits:alt<10000?1:0})+' km';
+ $('rec').style.opacity=(Math.floor(t*2)%2)?1:.2;
+ $('red').style.background=`rgba(140,30,0,${.35*cl((t-22)/2)})`;
+ if(t>29.3)$('red').style.background=`rgba(0,0,0,${.5*cl((t-29.3)/.8)})`;
+ $('cmp').textContent=(1.5*ease((t-26.7)/1.2)).toFixed(1).replace('.',',');
+}
+render(0);
+</script></body></html>
