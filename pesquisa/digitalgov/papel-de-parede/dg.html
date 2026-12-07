@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>*{margin:0;padding:0}html,body{width:100%;height:100%;background:#fff;overflow:hidden}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"></svg>
+<script>
+const W=innerWidth,H=innerHeight,V=H>W,T=10,NS='http://www.w3.org/2000/svg';
+const PAL=['#1354b2','#019be5','#0abfec','#0fb053','#96ca39','#ffa229','#fe8439','#d52d6b'];
+const NAVY='#263053';
+const s=document.getElementById('s');s.setAttribute('width',W);s.setAttribute('height',H);
+function el(t,a,p=s){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+const defs=el('defs',{});
+const pat=el('pattern',{id:'g',width:36,height:36,patternUnits:'userSpaceOnUse'},defs);
+el('path',{d:'M36 0H0V36',fill:'none',stroke:NAVY,'stroke-opacity':.06},pat);
+const gr=el('rect',{x:-72,y:-72,width:W+144,height:H+144,fill:'url(#g)'});
+const lg=el('linearGradient',{id:'sc',x1:0,y1:0,x2:0,y2:1},defs);
+el('stop',{offset:0,'stop-color':'#019be5','stop-opacity':0},lg);el('stop',{offset:1,'stop-color':'#019be5','stop-opacity':.10},lg);
+// logo area
+const cx=W/2, cy=V?H*0.43:H*0.45;
+const lw=V?W*0.74:W*0.36, lh=lw*237/738;
+// tiles
+const C=36, tiles=[];
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const tg=el('g',{});
+for(let y=0;y<Math.ceil(H/C);y++)for(let x=0;x<Math.ceil(W/C);x++){
+  const px=x*C+C/2, py=y*C+C/2;
+  const dx=(px-cx)/(lw*0.62), dy=(py-cy)/(lh*1.25+(V?120:90));
+  if(dx*dx+dy*dy<1)continue;
+  if(rnd()>0.55)continue;if(py<(V?150:130)||py>H-(V?150:130))continue;
+  const d=Math.hypot(px-cx,py-cy);
+  tiles.push({e:el('rect',{x:x*C+5,y:y*C+5,width:C-10,height:C-10,fill:PAL[Math.floor(rnd()*PAL.length)]},tg),d,ph:rnd()});
+}
+const maxD=Math.hypot(W,H)/2;
+// scan
+const scan=el('rect',{x:0,width:W,height:H*0.18,fill:'url(#sc)'});
+const sl=el('rect',{x:0,width:W,height:2,fill:'#019be5','fill-opacity':.7});
+// white halo + logo
+const rg=el('radialGradient',{id:'hl'},defs);el('stop',{offset:.6,'stop-color':'#fff','stop-opacity':.95},rg);el('stop',{offset:1,'stop-color':'#fff','stop-opacity':0},rg);el('ellipse',{cx,cy:cy+(V?40:30),rx:lw*0.75,ry:lh*1.1+(V?140:100),fill:'url(#hl)'});
+el('image',{href:'dglogo.png',x:cx-lw/2,y:cy-lh/2,width:lw,height:lh});
+const ty=cy+lh/2+(V?90:62);
+const tag=el('text',{x:cx,y:ty,'text-anchor':'middle','font-family':'IBM Plex Mono','font-size':V?21:20,fill:'#6b7390','letter-spacing':V?2:4});
+tag.textContent='DIGITALIZAÇÃO · GESTÃO DOCUMENTAL · GOVERNO DIGITAL';
+// progress bar under tag
+const bw=V?W*0.5:W*0.22, by=ty+(V?46:34);
+el('rect',{x:cx-bw/2,y:by,width:bw,height:4,fill:NAVY,'fill-opacity':.1,rx:2});
+const pb=el('rect',{x:cx-bw/2,y:by,width:0,height:4,fill:'#019be5',rx:2});
+// corners
+const m=V?60:56;function corner(x,y,dx,dy){el('path',{d:`M${x} ${y+dy*36}V${y}H${x+dx*36}`,stroke:NAVY,'stroke-width':3,fill:'none'})}
+corner(m,m,1,1);corner(W-m,m,-1,1);corner(m,H-m,1,-1);corner(W-m,H-m,-1,-1);
+const fs=V?24:19;
+const h1=el('text',{x:m+52,y:m+26,fill:'#6b7390','font-family':'IBM Plex Mono','font-size':fs});
+const h2=el('text',{x:W-m-52,y:m+26,fill:'#6b7390','font-family':'IBM Plex Mono','font-size':fs,'text-anchor':'end'});
+window.render=function(t){t=((t%T)+T)%T;const ph=t/T*2*Math.PI;
+  const o=36*t/T;gr.setAttribute('transform',`translate(${o} ${o})`);
+  tiles.forEach(k=>{
+    // onda saindo do centro, duas vezes por ciclo
+    const w=Math.sin(2*ph - k.d/maxD*7 + k.ph*0.8);
+    const a=Math.max(0,w); k.e.setAttribute('opacity',(a*a*0.85).toFixed(3));
+    const sc=0.55+0.45*a; const r=k.e; const x=+r.getAttribute('x'),y=+r.getAttribute('y');
+    r.setAttribute('transform',`translate(${x+(C-10)/2} ${y+(C-10)/2}) scale(${sc}) translate(${-x-(C-10)/2} ${-y-(C-10)/2})`);
+  });
+  const sy=((t/5)%1)*(H*1.2)-H*0.18;scan.setAttribute('y',sy);sl.setAttribute('y',sy+H*0.18);
+  const p=(t%5)/5;pb.setAttribute('width',bw*p);
+  h1.textContent='DIGITALIZANDO '+String(Math.floor(p*100)).padStart(3,'0')+'%';
+  h2.textContent='DOCS '+(12480+Math.floor(p*185)).toLocaleString('pt-BR');
+};render(2.5);
+</script></body></html>
