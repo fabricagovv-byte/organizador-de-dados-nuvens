@@ -1,0 +1,88 @@
+{
+ "linhas": {
+  "assin": {
+   "nome": "Radar de Licitações e Dados (assinatura)",
+   "preco": 790,
+   "novos": [
+    150,
+    420,
+    900
+   ],
+   "churn": 0.25,
+   "custo": 0.15
+  },
+  "estudo": {
+   "nome": "Estudos e relatórios sob encomenda",
+   "preco": 28000,
+   "qtd": [
+    24,
+    55,
+    100
+   ],
+   "custo": 0.4
+  },
+  "orgao": {
+   "nome": "Painel de dados para órgãos públicos",
+   "preco": 3500,
+   "novos": [
+    6,
+    24,
+    60
+   ],
+   "churn": 0.1,
+   "custo": 0.2
+  }
+ },
+ "anos": [
+  {
+   "ano": "2027",
+   "assin": 150,
+   "orgaos": 6,
+   "estudos": 24,
+   "ra": 711000.0,
+   "re": 672000,
+   "ro": 126000.0,
+   "rec": 1509000.0,
+   "cpv": 400650.0,
+   "lb": 1108350.0,
+   "mb": 0.734493041749503,
+   "desp": 1472400.0,
+   "ebitda": -364050.0,
+   "arr": 1674000.0
+  },
+  {
+   "ano": "2028",
+   "assin": 532,
+   "orgaos": 29,
+   "estudos": 55,
+   "ra": 3057300.0,
+   "re": 1540000,
+   "ro": 730799.9999999999,
+   "rec": 5328100.0,
+   "cpv": 1220755.0,
+   "lb": 4107345.0,
+   "mb": 0.7708836170492296,
+   "desp": 3287810.0,
+   "ebitda": 819535.0,
+   "arr": 6282900.0
+  },
+  {
+   "ano": "2029",
+   "assin": 1299,
+   "orgaos": 86,
+   "estudos": 100,
+   "ra": 8052075.0,
+   "re": 2800000,
+   "ro": 2371320.0000000005,
+   "rec": 13223395.0,
+   "cpv": 2802075.25,
+   "lb": 10421319.75,
+   "mb": 0.7880971376866531,
+   "desp": 6367339.5,
+   "ebitda": 4053980.25,
+   "arr": 15949395.0
+  }
+ ],
+ "ltv_assinante": 32232.0,
+ "cac_assinante": 1398.0
+}
