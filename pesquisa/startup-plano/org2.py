@@ -42,17 +42,18 @@ ul.b{{list-style:none}}ul.b li{{font-size:13.5px;line-height:1.5;padding:7px 0 7
 </style>"""
 def pg(sec, inner, src=''):
     N[0] += 1
-    S.append(f'<section class="s"><div class="side">{logo(34)}<div><span class="num">{N[0]:02d}</span><span class="sec">{sec}</span></div></div><div class="hd"><span>Plano de negócios 2027–2029</span><span>Concurso de startups · dez. 2026</span></div>{inner}<div class="ft"><span>{src or "Organizador de Dados"}</span><span>{N[0]:02d} / 24</span></div></section>')
+    S.append(f'<section class="s"><div class="side">{logo(34)}<div><span class="num">{N[0]:02d}</span><span class="sec">{sec}</span></div></div><div class="hd"><span>Plano de negócios 2027–2029</span><span>Concurso de startups · dez. 2026</span></div>{inner}<div class="ft"><span>{src or "Organizador de Dados"}</span><span>{N[0]:02d} / §TOT§</span></div></section>')
 def kpi(n, l, c=INK): return f'<div class="card top" style="border-top-color:{c}"><p class="big" style="color:{c};font-size:40px;white-space:nowrap">{n}</p><p style="margin-top:10px">{l}</p></div>'
 def hbars(items, mx, suf=''):
-    return ''.join(f'<div style="display:grid;grid-template-columns:170px 1fr 70px;gap:12px;align-items:center;margin-top:8px"><span style="font-size:12.5px">{l}</span><div style="height:10px;border-bottom:1px solid {RULE}"><div style="height:100%;width:{v/mx*100:.1f}%;background:{c if c not in ("#c4cbe0",) else GREY}"></div></div><b style="text-align:right;font-size:13px;font-family:IBM Plex Mono;font-weight:500">{f(v)}{suf}</b></div>' for l, v, c in items)
+    return ''.join(f'<div style="display:grid;grid-template-columns:170px 1fr 70px;gap:12px;align-items:center;margin-top:8px"><span style="font-size:12.5px">{l}</span><div style="height:10px;border-bottom:1px solid {RULE}"><div style="height:100%;width:{v/mx*100:.1f}%;background:{c if c not in ("#c4cbe0",) else GREY}"></div></div><b style="text-align:right;font-size:13px;font-family:IBM Plex Mono;font-weight:500">{f(v, 1 if v % 1 and v < 100 else 0)}{suf}</b></div>' for l, v, c in items)
 '''
+src = src.replace("# 8 cruzamentos", "exec(open('ia.py').read())\n# 8 cruzamentos", 1)
 src = src.replace("# ---------- modelo financeiro ----------", OVR + "\n# ---------- modelo financeiro ----------", 1)
 exec(src)
 
 # capa nova
-rows = [("VALEC", "pesquisa e estudos", "28.900.000"), ("SEAB · PR", "pesquisa e estudos", "28.000.000"), ("CODEVASF", "pesquisa e estudos", "21.000.000"), ("METRÔ · SP", "pesquisa e estudos", "14.300.000"),
-        ("IPREF · GUARULHOS", "pesquisa e estudos", "2.100.000"), ("DMAE · UBERLÂNDIA", "pesquisa e estudos", "1.800.000"), ("ARAÇUAÍ · MG", "digitalização · ata", "10.980.650"), ("IBIÁ · MG", "solução integrada", "1.179.000"),
+rows = [("VALEC", "estudo de viabilidade", "28.900.000"), ("SEAB · PR", "estudo ambiental e florestal", "28.000.000"), ("CODEVASF", "censo e cadastro", "21.000.000"), ("METRÔ · SP", "estudo ambiental", "14.300.000"),
+        ("IPREF · GUARULHOS", "censo e cadastro", "2.100.000"), ("DMAE · UBERLÂNDIA", "plano diretor", "1.800.000"), ("ARAÇUAÍ · MG", "digitalização · ata", "10.980.650"), ("IBIÁ · MG", "solução integrada", "1.179.000"),
         ("PCA 2027", "digitalização planejada", "6.570.800"), ("NASA FIRMS", "focos de calor · PA", "semana 47"), ("IBGE", "municípios do Brasil", "5.570"), ("PNCP", "editais lidos", "950")]
 tab = ''.join(f'<div style="display:grid;grid-template-columns:170px 1fr 120px;gap:10px;padding:9px 0;border-bottom:1px solid {RULE};font-family:IBM Plex Mono;font-size:11.5px;opacity:{1-i*0.055:.2f}"><span>{a}</span><span style="color:{GREY}">{b}</span><span style="text-align:right;color:{ACC if i<4 else INK}">{c}</span></div>' for i, (a, b, c) in enumerate(rows))
 S[0] = f'''<section class="s" style="padding:0">
@@ -61,15 +62,15 @@ S[0] = f'''<section class="s" style="padding:0">
 <h1 style="font-size:92px;line-height:.92;font-weight:300">Dado solto<br>não decide<br><i style="color:{ACC}">nada.</i></h1>
 <p style="font-size:17px;line-height:1.55;margin-top:30px;max-width:520px">Coletamos dados oficiais espalhados em dezenas de portais, organizamos, cruzamos e entregamos pesquisa pronta para empresas, governos e organizações sociais.</p></div>
 <div style="position:absolute;left:720px;right:60px;top:150px"><p class="k">Amostra do que já organizamos · R$</p><div style="border-top:1px solid {INK};margin-top:10px">{tab}</div></div>
-<div style="position:absolute;left:60px;right:60px;bottom:30px;display:flex;justify-content:space-between;font-family:IBM Plex Mono;font-size:10px;color:{GREY};border-top:1px solid {RULE};padding-top:8px"><span>Fontes: PNCP, IBGE, INPE, NASA FIRMS, Sespa</span><span>01 / 24</span></div></section>'''
+<div style="position:absolute;left:60px;right:60px;bottom:30px;display:flex;justify-content:space-between;font-family:IBM Plex Mono;font-size:10px;color:{GREY};border-top:1px solid {RULE};padding-top:8px"><span>Fontes: PNCP, IBGE, INPE, NASA FIRMS, Sespa</span><span>01 / §TOT§</span></div></section>'''
 
 # fechamento novo
-S[22] = f'''<section class="s" style="padding:0;background:{INK};color:{PAPER}">
+S[-2] = f'''<section class="s" style="padding:0;background:{INK};color:{PAPER}">
 <div style="position:absolute;left:60px;top:40px;right:60px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3a3d44;padding-bottom:16px">{logo(40, True)}<span class="k" style="color:#f08a63">Por que agora</span></div>
 <div style="position:absolute;left:60px;top:140px;width:820px"><h1 style="font-size:66px;line-height:1.02;font-weight:300">Todo o governo já publica no mesmo lugar. <i style="color:#f08a63">Falta alguém organizar.</i></h1>
 <p style="font-size:17px;line-height:1.6;margin-top:26px;color:#cfccc4;max-width:700px">Lei 14.133, PNCP obrigatório e milhares de editais por mês. Já provamos o método com 32 relatórios e 605 páginas. Falta virar produto.</p></div>
 <div style="position:absolute;left:60px;right:60px;bottom:96px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px">{"".join(f'<div style="border-top:1px solid {PAPER};padding-top:12px"><p style="font-family:Fraunces;font-weight:300;font-size:52px;line-height:1">{a}</p><p class="k" style="color:#cfccc4;margin-top:8px">{b}</p></div>' for a, b in [("R$ 1 mi", "investimento pedido"), (f(F3["assin"]), "assinantes em 2029"), (mi(F3["rec"]), "receita em 2029")])}</div>
-<div style="position:absolute;left:60px;right:60px;bottom:30px;display:flex;justify-content:space-between;font-family:IBM Plex Mono;font-size:10px;color:#8b8f98;border-top:1px solid #3a3d44;padding-top:8px"><span>Contato: [nome] · [telefone] · [e-mail] · [site]</span><span>23 / 24</span></div></section>'''
+<div style="position:absolute;left:60px;right:60px;bottom:30px;display:flex;justify-content:space-between;font-family:IBM Plex Mono;font-size:10px;color:#8b8f98;border-top:1px solid #3a3d44;padding-top:8px"><span>Contato: [nome] · [telefone] · [e-mail] · [site]</span><span>{len(S)-1:02d} / §TOT§</span></div></section>'''
 
-open('org2.html', 'w').write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Organizador de Dados · Plano de negócios</title>' + CSS + '</head><body>' + ''.join(S) + '</body></html>')
+open('org2.html', 'w').write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Organizador de Dados · Plano de negócios</title>' + CSS + '</head><body>' + ''.join(S).replace('§TOT§', str(len(S))) + '</body></html>')
 print(len(S))
