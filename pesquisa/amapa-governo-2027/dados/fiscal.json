@@ -1,0 +1,912 @@
+{
+ "2022": {
+  "rec:RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)": 8565091565.04,
+  "prev:RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)": 8659575412,
+  "rec:RECEITAS CORRENTES": 8463791291.12,
+  "prev:RECEITAS CORRENTES": 8260545889,
+  "rec:Impostos": 1225373426.64,
+  "prev:Impostos": 1189578449,
+  "rec:TRANSFERÊNCIAS CORRENTES": 5814773526.44,
+  "prev:TRANSFERÊNCIAS CORRENTES": 5938538802,
+  "rec:RECEITAS DE CAPITAL": 101300273.92,
+  "prev:RECEITAS DE CAPITAL": 399029523,
+  "rec:OPERAÇÕES DE CRÉDITO": 74771691.28,
+  "prev:OPERAÇÕES DE CRÉDITO": 184110913,
+  "rec:TRANSFERÊNCIAS DE CAPITAL": 25935345.01,
+  "prev:TRANSFERÊNCIAS DE CAPITAL": 214532610,
+  "liq:DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (VIII)": 6745512763.93,
+  "dot:DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (VIII)": 8091940602,
+  "emp:DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (VIII)": 7219026622.43,
+  "liq:PESSOAL E ENCARGOS SOCIAIS": 4179398232.25,
+  "dot:PESSOAL E ENCARGOS SOCIAIS": 4539782660,
+  "emp:PESSOAL E ENCARGOS SOCIAIS": 4204535433.5,
+  "liq:JUROS E ENCARGOS DA DÍVIDA": 40653620,
+  "dot:JUROS E ENCARGOS DA DÍVIDA": 41285127,
+  "emp:JUROS E ENCARGOS DA DÍVIDA": 40653620,
+  "liq:OUTRAS DESPESAS CORRENTES": 1858492120.49,
+  "dot:OUTRAS DESPESAS CORRENTES": 2276353702,
+  "emp:OUTRAS DESPESAS CORRENTES": 2102885652.27,
+  "liq:Transferências a Municípios": null,
+  "dot:Transferências a Municípios": null,
+  "emp:Transferências a Municípios": null,
+  "liq:INVESTIMENTOS": 556301844.8,
+  "dot:INVESTIMENTOS": 1111698637,
+  "emp:INVESTIMENTOS": 759024040.27,
+  "liq:AMORTIZAÇÃO DA DÍVIDA": 68760455.32,
+  "dot:AMORTIZAÇÃO DA DÍVIDA": 69305549,
+  "emp:AMORTIZAÇÃO DA DÍVIDA": 68760455.32,
+  "funcoes": {
+   "Legislativa": [
+    282519585.82,
+    303261851,
+    294581861.68
+   ],
+   "Judiciária": [
+    397726271.73,
+    433649670,
+    411158948.85
+   ],
+   "Essencial à Justiça": [
+    228867078.49,
+    288544009,
+    273892197.09
+   ],
+   "Administração": [
+    625047808.49,
+    720252467,
+    660552372.6
+   ],
+   "Segurança Pública": [
+    878492078.71,
+    970504068,
+    907088653.91
+   ],
+   "Assistência Social": [
+    147987763.52,
+    181464077,
+    164888094.95
+   ],
+   "Previdência Social": [
+    443720734.06,
+    1448773020,
+    444132998.11
+   ],
+   "Saúde": [
+    1267168961.02,
+    1467681903,
+    1373906699.72
+   ],
+   "Trabalho": [
+    2036699.62,
+    2433579,
+    2036699.62
+   ],
+   "Educação": [
+    1507959813.97,
+    1946285103,
+    1574370827.89
+   ],
+   "Cultura": [
+    32220465.24,
+    39784795,
+    34589821.92
+   ],
+   "Direitos da Cidadania": [
+    33861044.19,
+    101865988,
+    85554411.95
+   ],
+   "Urbanismo": [
+    46910829.37,
+    90362246,
+    65269461.61
+   ],
+   "Habitação": [
+    27633003.99,
+    44915702,
+    35529830.08
+   ],
+   "Saneamento": [
+    31792209.07,
+    41553140,
+    33053139.07
+   ],
+   "Gestão Ambiental": [
+    13081586.99,
+    27504585,
+    13081586.99
+   ],
+   "Ciência e Tecnologia": [
+    11266328.78,
+    16345933,
+    12236519.16
+   ],
+   "Agricultura": [
+    22667529.38,
+    54324085,
+    41508896.34
+   ],
+   "Organização Agrária": [
+    1944007.92,
+    3126071,
+    2111955.64
+   ],
+   "Indústria": [
+    611222.83,
+    1088328,
+    641222.83
+   ],
+   "Comércio e Serviços": [
+    17733751.21,
+    22883898,
+    18023447.52
+   ],
+   "Comunicações": [
+    18575691.21,
+    18752431,
+    18579511.62
+   ],
+   "Energia": [
+    323000,
+    1923300,
+    323000
+   ],
+   "Transporte": [
+    436877845.68,
+    548028144,
+    479087593.85
+   ],
+   "Desporto e Lazer": [
+    16757883.47,
+    22012392,
+    20774696.47
+   ],
+   "Encargos Especiais": [
+    251729569.17,
+    254871260,
+    252052172.96
+   ]
+  },
+  "rcl:ICMS": 1353113642.46,
+  "rcl:IPVA": 114056595.63,
+  "rcl:Cota-Parte do FPE": 5577194050.61,
+  "rcl:Transferências do FUNDEB": 957155661.42,
+  "rcl:RECEITAS CORRENTES (I)": 10194823590.11,
+  "rcl:RECEITA CORRENTE LÍQUIDA (III) = (I - II)": 7244043461.07,
+  "dtp": null,
+  "dtp_val": null,
+  "rgf:DÍVIDA CONSOLIDADA - DC (I)": 5642651308.97,
+  "rgf:DÍVIDA CONSOLIDADA LÍQUIDA (DCL) (III) = (I - II)": 2272123568.62,
+  "rgf:% da DCL sobre a RCL AJUSTADA (III/VI)": 31.37,
+  "rgf:Disponibilidade de Caixa Bruta": 6504302032.31,
+  "rgf:Precatórios Posteriores a 05/05/2000 (inclusive) Vencidos e Não Pagos": 356942047.58
+ },
+ "2023": {
+  "rec:RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)": 9448675141.09,
+  "prev:RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)": 9663185096,
+  "rec:RECEITAS CORRENTES": 9351673241.14,
+  "prev:RECEITAS CORRENTES": 9247020196,
+  "rec:Impostos": 1447845410.73,
+  "prev:Impostos": 1457458510,
+  "rec:TRANSFERÊNCIAS CORRENTES": 6330519769.92,
+  "prev:TRANSFERÊNCIAS CORRENTES": 6507368186,
+  "rec:RECEITAS DE CAPITAL": 97001899.95,
+  "prev:RECEITAS DE CAPITAL": 416164900,
+  "rec:OPERAÇÕES DE CRÉDITO": 40004026.27,
+  "prev:OPERAÇÕES DE CRÉDITO": 184110913,
+  "rec:TRANSFERÊNCIAS DE CAPITAL": 56673740.95,
+  "prev:TRANSFERÊNCIAS DE CAPITAL": 231783987,
+  "liq:DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (VIII)": 7996822035.59,
+  "dot:DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (VIII)": 9278823821,
+  "emp:DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (VIII)": 8383887573.64,
+  "liq:PESSOAL E ENCARGOS SOCIAIS": 4956309236.59,
+  "dot:PESSOAL E ENCARGOS SOCIAIS": 5094884231,
+  "emp:PESSOAL E ENCARGOS SOCIAIS": 4972296491.5,
+  "liq:JUROS E ENCARGOS DA DÍVIDA": 112555122.18,
+  "dot:JUROS E ENCARGOS DA DÍVIDA": 118183324,
+  "emp:JUROS E ENCARGOS DA DÍVIDA": 112564360.24,
+  "liq:OUTRAS DESPESAS CORRENTES": 2225568124.52,
+  "dot:OUTRAS DESPESAS CORRENTES": 2704233915,
+  "emp:OUTRAS DESPESAS CORRENTES": 2429116930.4,
+  "liq:Transferências a Municípios": 4870811.95,
+  "dot:Transferências a Municípios": 4870813,
+  "emp:Transferências a Municípios": 4870811.95,
+  "liq:INVESTIMENTOS": 284556074.22,
+  "dot:INVESTIMENTOS": 921809949,
+  "emp:INVESTIMENTOS": 452054228.84,
+  "liq:AMORTIZAÇÃO DA DÍVIDA": 417833478.08,
+  "dot:AMORTIZAÇÃO DA DÍVIDA": 433932316,
+  "emp:AMORTIZAÇÃO DA DÍVIDA": 417855562.66,
+  "funcoes": {
+   "Legislativa": [
+    313744328.62,
+    320537467,
+    317588683.5
+   ],
+   "Judiciária": [
+    468160872.55,
+    489939623,
+    477968277.21
+   ],
+   "Essencial à Justiça": [
+    273472610.95,
+    312797033,
+    301760600.8
+   ],
+   "Administração": [
+    732030235.65,
+    818431114,
+    753318496.92
+   ],
+   "Segurança Pública": [
+    930140168.2,
+    997373685,
+    964346261.09
+   ],
+   "Assistência Social": [
+    157727639.77,
+    202627943,
+    185064201.1
+   ],
+   "Previdência Social": [
+    586980399.84,
+    1522074359,
+    591340616.23
+   ],
+   "Saúde": [
+    1756056881.6,
+    2115642361,
+    1822521370.42
+   ],
+   "Trabalho": [
+    585562,
+    2201687,
+    1770397.5
+   ],
+   "Educação": [
+    1524087949.73,
+    1703294158,
+    1591941364.67
+   ],
+   "Cultura": [
+    44350439.83,
+    67980529,
+    45066248.99
+   ],
+   "Direitos da Cidadania": [
+    30228113.76,
+    54253413,
+    38328063.05
+   ],
+   "Urbanismo": [
+    41836975.01,
+    98183183,
+    53879464.26
+   ],
+   "Habitação": [
+    14274574.47,
+    25394517,
+    16025692.91
+   ],
+   "Saneamento": [
+    49886414.65,
+    58825284,
+    50103914.65
+   ],
+   "Gestão Ambiental": [
+    2778532.87,
+    13377711,
+    3906634.46
+   ],
+   "Ciência e Tecnologia": [
+    6214219.37,
+    16016289,
+    6980008.14
+   ],
+   "Agricultura": [
+    38974549.68,
+    90336677,
+    62017288.7
+   ],
+   "Organização Agrária": [
+    2206123.37,
+    3418372,
+    2462893.05
+   ],
+   "Indústria": [
+    302235.59,
+    1387130,
+    480406.56
+   ],
+   "Comércio e Serviços": [
+    33179629.98,
+    41960243,
+    34438172.28
+   ],
+   "Comunicações": [
+    11842095.3,
+    12077300,
+    11843287.44
+   ],
+   "Energia": [
+    null,
+    1,
+    null
+   ],
+   "Transporte": [
+    187342400.59,
+    313695057,
+    253580802.61
+   ],
+   "Desporto e Lazer": [
+    22394604.54,
+    23782642,
+    22896865.16
+   ],
+   "Encargos Especiais": [
+    768024477.67,
+    796410266,
+    774257561.94
+   ]
+  },
+  "rcl:ICMS": 1372246908.37,
+  "rcl:IPVA": 133249596.69,
+  "rcl:Cota-Parte do FPE": 5774589332.65,
+  "rcl:Transferências do FUNDEB": 968996614.9,
+  "rcl:RECEITAS CORRENTES (I)": 11152272554.91,
+  "rcl:RECEITA CORRENTE LÍQUIDA (III) = (I - II)": 8040259665.33,
+  "dtp": null,
+  "dtp_val": null,
+  "rgf:DÍVIDA CONSOLIDADA - DC (I)": 5312490318.99,
+  "rgf:DÍVIDA CONSOLIDADA LÍQUIDA (DCL) (III) = (I - II)": 831229294.22,
+  "rgf:% da DCL sobre a RCL AJUSTADA (III/VI)": 10.35,
+  "rgf:Disponibilidade de Caixa Bruta": 6861608458.83,
+  "rgf:Precatórios Posteriores a 05/05/2000 (inclusive) Vencidos e Não Pagos": 356942047.58
+ },
+ "2024": {
+  "rec:RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)": 10447763448.14,
+  "prev:RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)": 10952306228,
+  "rec:RECEITAS CORRENTES": 10275524336.15,
+  "prev:RECEITAS CORRENTES": 10380541594,
+  "rec:Impostos": 1684742017.61,
+  "prev:Impostos": 1689494679,
+  "rec:TRANSFERÊNCIAS CORRENTES": 6995949613.26,
+  "prev:TRANSFERÊNCIAS CORRENTES": 7092927648,
+  "rec:RECEITAS DE CAPITAL": 172239111.99,
+  "prev:RECEITAS DE CAPITAL": 571764634,
+  "rec:OPERAÇÕES DE CRÉDITO": 119114917.01,
+  "prev:OPERAÇÕES DE CRÉDITO": 118729171,
+  "rec:TRANSFERÊNCIAS DE CAPITAL": 52353438.9,
+  "prev:TRANSFERÊNCIAS DE CAPITAL": 452362263,
+  "liq:DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (VIII)": 9299452041.83,
+  "dot:DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (VIII)": 10386174378,
+  "emp:DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (VIII)": 9736292895.71,
+  "liq:PESSOAL E ENCARGOS SOCIAIS": 5608048827.73,
+  "dot:PESSOAL E ENCARGOS SOCIAIS": 5718370526,
+  "emp:PESSOAL E ENCARGOS SOCIAIS": 5633273512.25,
+  "liq:JUROS E ENCARGOS DA DÍVIDA": 125256727.03,
+  "dot:JUROS E ENCARGOS DA DÍVIDA": 126277982,
+  "emp:JUROS E ENCARGOS DA DÍVIDA": 125256727.03,
+  "liq:OUTRAS DESPESAS CORRENTES": 2777580638.43,
+  "dot:OUTRAS DESPESAS CORRENTES": 3078313617,
+  "emp:OUTRAS DESPESAS CORRENTES": 2906403542.29,
+  "liq:Transferências a Municípios": 2481570.56,
+  "dot:Transferências a Municípios": 2481571,
+  "emp:Transferências a Municípios": 2481570.56,
+  "liq:INVESTIMENTOS": 407598828.44,
+  "dot:INVESTIMENTOS": 1069826821,
+  "emp:INVESTIMENTOS": 690392093.94,
+  "liq:AMORTIZAÇÃO DA DÍVIDA": 380667020.2,
+  "dot:AMORTIZAÇÃO DA DÍVIDA": 381491098,
+  "emp:AMORTIZAÇÃO DA DÍVIDA": 380667020.2,
+  "funcoes": {
+   "Legislativa": [
+    339004054.99,
+    347037102,
+    344700451.91
+   ],
+   "Judiciária": [
+    509924140.86,
+    536506555,
+    520104739.87
+   ],
+   "Essencial à Justiça": [
+    308526829.78,
+    365265953,
+    332174806.05
+   ],
+   "Administração": [
+    832934753.73,
+    919172937,
+    862767460.28
+   ],
+   "Segurança Pública": [
+    1048091062.13,
+    1128530701,
+    1088016032.95
+   ],
+   "Assistência Social": [
+    154523957.68,
+    170194107,
+    158831093.84
+   ],
+   "Previdência Social": [
+    761625684.79,
+    1877966754,
+    765031647.73
+   ],
+   "Saúde": [
+    1967202560.07,
+    2254783685,
+    2140648440.03
+   ],
+   "Trabalho": [
+    14590344.31,
+    17688776,
+    17179356.57
+   ],
+   "Educação": [
+    1806607636.01,
+    1927930376,
+    1844084923.89
+   ],
+   "Cultura": [
+    87833871.95,
+    111232474,
+    91979562.51
+   ],
+   "Direitos da Cidadania": [
+    83484487.69,
+    156442519,
+    129554555.18
+   ],
+   "Urbanismo": [
+    98523659.63,
+    160033483,
+    126192077.87
+   ],
+   "Habitação": [
+    27716122.05,
+    30454443,
+    27913122.05
+   ],
+   "Saneamento": [
+    51061717.12,
+    53652937,
+    51142540.37
+   ],
+   "Gestão Ambiental": [
+    3066528.04,
+    10082818,
+    3206528.24
+   ],
+   "Ciência e Tecnologia": [
+    9276982.19,
+    24837741,
+    10884503.62
+   ],
+   "Agricultura": [
+    62890894.42,
+    77816821,
+    67359263.76
+   ],
+   "Organização Agrária": [
+    298731.67,
+    1072173,
+    298731.67
+   ],
+   "Indústria": [
+    20508379.97,
+    21143152,
+    20508379.97
+   ],
+   "Comércio e Serviços": [
+    57535527.88,
+    60810484,
+    57619356.67
+   ],
+   "Comunicações": [
+    36446933.32,
+    36726701,
+    36456934.24
+   ],
+   "Energia": [
+    1800,
+    488752,
+    1800
+   ],
+   "Transporte": [
+    247435542.12,
+    343197445,
+    265000357.71
+   ],
+   "Desporto e Lazer": [
+    37341866.22,
+    37620460,
+    37350531.7
+   ],
+   "Encargos Especiais": [
+    732997973.21,
+    741869914,
+    737285697.03
+   ]
+  },
+  "rcl:ICMS": 1517410287.34,
+  "rcl:IPVA": 124047625.99,
+  "rcl:Cota-Parte do FPE": 6557890960.83,
+  "rcl:Transferências do FUNDEB": 1064798407.31,
+  "rcl:RECEITAS CORRENTES (I)": 12272472375.16,
+  "rcl:RECEITA CORRENTE LÍQUIDA (III) = (I - II)": 8871334502.27,
+  "dtp": 43.51,
+  "dtp_val": 3853904262.22,
+  "rgf:DÍVIDA CONSOLIDADA - DC (I)": 4808905122.37,
+  "rgf:DÍVIDA CONSOLIDADA LÍQUIDA (DCL) (III) = (I - II)": -609138088.09,
+  "rgf:% da DCL sobre a RCL AJUSTADA (III/VI)": -6.88,
+  "rgf:Disponibilidade de Caixa Bruta": 6622447952.25,
+  "rgf:Precatórios Posteriores a 05/05/2000 (inclusive) Vencidos e Não Pagos": 356942047.58
+ },
+ "2025": {
+  "rec:RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)": 12018168331.89,
+  "prev:RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)": 12207923964,
+  "rec:RECEITAS CORRENTES": 11532445916.94,
+  "prev:RECEITAS CORRENTES": 11487025728,
+  "rec:Impostos": 1877727729.4,
+  "prev:Impostos": 1884175105,
+  "rec:TRANSFERÊNCIAS CORRENTES": 7464943698.6,
+  "prev:TRANSFERÊNCIAS CORRENTES": 7800842606,
+  "rec:RECEITAS DE CAPITAL": 485722414.95,
+  "prev:RECEITAS DE CAPITAL": 720898236,
+  "rec:OPERAÇÕES DE CRÉDITO": 321708197.27,
+  "prev:OPERAÇÕES DE CRÉDITO": 345501758,
+  "rec:TRANSFERÊNCIAS DE CAPITAL": 163850453.68,
+  "prev:TRANSFERÊNCIAS DE CAPITAL": 375026478,
+  "liq:DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (VIII)": 10630591948.68,
+  "dot:DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (VIII)": 11927514731,
+  "emp:DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (VIII)": 11245306213,
+  "liq:PESSOAL E ENCARGOS SOCIAIS": 5981693296.28,
+  "dot:PESSOAL E ENCARGOS SOCIAIS": 6025483227,
+  "emp:PESSOAL E ENCARGOS SOCIAIS": 5992241960.53,
+  "liq:JUROS E ENCARGOS DA DÍVIDA": 135212204,
+  "dot:JUROS E ENCARGOS DA DÍVIDA": 135213304,
+  "emp:JUROS E ENCARGOS DA DÍVIDA": 135212204,
+  "liq:OUTRAS DESPESAS CORRENTES": 3534175319.7,
+  "dot:OUTRAS DESPESAS CORRENTES": 4056003741,
+  "emp:OUTRAS DESPESAS CORRENTES": 3820898592.05,
+  "liq:Transferências a Municípios": 415162.52,
+  "dot:Transferências a Municípios": 672015,
+  "emp:Transferências a Municípios": 415162.52,
+  "liq:INVESTIMENTOS": 723861597.88,
+  "dot:INVESTIMENTOS": 1449823422,
+  "emp:INVESTIMENTOS": 1041248407.7,
+  "liq:AMORTIZAÇÃO DA DÍVIDA": 255562830.82,
+  "dot:AMORTIZAÇÃO DA DÍVIDA": 255648045,
+  "emp:AMORTIZAÇÃO DA DÍVIDA": 255618348.72,
+  "funcoes": {
+   "Legislativa": [
+    359332038.76,
+    370707428,
+    363083788.45
+   ],
+   "Judiciária": [
+    557293421.81,
+    577973805,
+    567257928.17
+   ],
+   "Essencial à Justiça": [
+    349991239.87,
+    403170903,
+    379735317.66
+   ],
+   "Administração": [
+    1019493354.55,
+    1109312951,
+    1062719855.17
+   ],
+   "Segurança Pública": [
+    1117275244.43,
+    1240087657,
+    1168300960.04
+   ],
+   "Assistência Social": [
+    192011941.92,
+    219536539,
+    198834140.49
+   ],
+   "Previdência Social": [
+    979207834.95,
+    1016789703,
+    979870456.29
+   ],
+   "Saúde": [
+    2261099903.78,
+    2525563828,
+    2331159234.42
+   ],
+   "Trabalho": [
+    12358567.43,
+    15695129,
+    14756685.35
+   ],
+   "Educação": [
+    2047686688.03,
+    2280792502,
+    2242656315.45
+   ],
+   "Cultura": [
+    82374675.4,
+    109892653,
+    96153113.98
+   ],
+   "Direitos da Cidadania": [
+    122561934.46,
+    196443238,
+    137785208.3
+   ],
+   "Urbanismo": [
+    285238103.21,
+    366018903,
+    355550286.17
+   ],
+   "Habitação": [
+    19937257.45,
+    22328219,
+    21958993.37
+   ],
+   "Saneamento": [
+    39842120.66,
+    43713309,
+    40597105.7
+   ],
+   "Gestão Ambiental": [
+    3653268.73,
+    11100367,
+    3873322.54
+   ],
+   "Ciência e Tecnologia": [
+    21028914.85,
+    31649159,
+    27227347.18
+   ],
+   "Agricultura": [
+    37863650.39,
+    77709600,
+    66483061.08
+   ],
+   "Organização Agrária": [
+    416040,
+    416040,
+    416040
+   ],
+   "Indústria": [
+    1332621.6,
+    1462622,
+    1332621.6
+   ],
+   "Comércio e Serviços": [
+    107787356.39,
+    113709122,
+    111469695.83
+   ],
+   "Comunicações": [
+    48818513.8,
+    55247185,
+    55227180.54
+   ],
+   "Energia": [
+    87600,
+    167601,
+    87600
+   ],
+   "Transporte": [
+    237896887.18,
+    398972575,
+    288520516.35
+   ],
+   "Desporto e Lazer": [
+    40795869.39,
+    44934161,
+    44217491.11
+   ],
+   "Encargos Especiais": [
+    685206899.64,
+    688863241,
+    686031947.76
+   ]
+  },
+  "rcl:ICMS": 1702927683.38,
+  "rcl:IPVA": 148727277.37,
+  "rcl:Cota-Parte do FPE": 6716290595.37,
+  "rcl:Transferências do FUNDEB": 1098628226.78,
+  "rcl:RECEITAS CORRENTES (I)": 13649256863,
+  "rcl:RECEITA CORRENTE LÍQUIDA (III) = (I - II)": 9704126943.38,
+  "dtp": 38.46,
+  "dtp_val": 3727996559.8,
+  "rgf:DÍVIDA CONSOLIDADA - DC (I)": 4982131341.57,
+  "rgf:DÍVIDA CONSOLIDADA LÍQUIDA (DCL) (III) = (I - II)": -771540321.56,
+  "rgf:% da DCL sobre a RCL AJUSTADA (III/VI)": -7.96,
+  "rgf:Disponibilidade de Caixa Bruta": 6843052653.75,
+  "rgf:Precatórios Posteriores a 05/05/2000 (inclusive) Vencidos e Não Pagos": 463260417.12
+ },
+ "2026": {
+  "rec:RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)": 11462399316.15,
+  "prev:RECEITAS (EXCETO INTRA-ORÇAMENTÁRIAS) (I)": 12425247661,
+  "rec:RECEITAS CORRENTES": 10533697812.46,
+  "prev:RECEITAS CORRENTES": 11416751332,
+  "rec:Impostos": 1636326919.33,
+  "prev:Impostos": 1733083969,
+  "rec:TRANSFERÊNCIAS CORRENTES": 6949633501.58,
+  "prev:TRANSFERÊNCIAS CORRENTES": 7617794963,
+  "rec:RECEITAS DE CAPITAL": 928701503.69,
+  "prev:RECEITAS DE CAPITAL": 1008496329,
+  "rec:OPERAÇÕES DE CRÉDITO": 617406949.97,
+  "prev:OPERAÇÕES DE CRÉDITO": 714795353,
+  "rec:TRANSFERÊNCIAS DE CAPITAL": 311195538.02,
+  "prev:TRANSFERÊNCIAS DE CAPITAL": 293486976,
+  "liq:DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (VIII)": 9018497533.69,
+  "dot:DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (VIII)": 11980945082,
+  "emp:DESPESAS (EXCETO INTRA-ORÇAMENTÁRIAS) (VIII)": 10004175402.68,
+  "liq:PESSOAL E ENCARGOS SOCIAIS": 4819135289.48,
+  "dot:PESSOAL E ENCARGOS SOCIAIS": 5937536499,
+  "emp:PESSOAL E ENCARGOS SOCIAIS": 5003110315.06,
+  "liq:JUROS E ENCARGOS DA DÍVIDA": 165193990.41,
+  "dot:JUROS E ENCARGOS DA DÍVIDA": 172653245,
+  "emp:JUROS E ENCARGOS DA DÍVIDA": 165628922.32,
+  "liq:OUTRAS DESPESAS CORRENTES": 3075374369.07,
+  "dot:OUTRAS DESPESAS CORRENTES": 4214461045.54,
+  "emp:OUTRAS DESPESAS CORRENTES": 3582055750.32,
+  "liq:Transferências a Municípios": null,
+  "dot:Transferências a Municípios": 50000,
+  "emp:Transferências a Municípios": null,
+  "liq:INVESTIMENTOS": 795647330.8,
+  "dot:INVESTIMENTOS": 1484762850.46,
+  "emp:INVESTIMENTOS": 1086079021.32,
+  "liq:AMORTIZAÇÃO DA DÍVIDA": 157326735.93,
+  "dot:AMORTIZAÇÃO DA DÍVIDA": 165041638,
+  "emp:AMORTIZAÇÃO DA DÍVIDA": 161381575.66,
+  "funcoes": {
+   "Legislativa": [
+    131910323.28,
+    387342684,
+    147093363.36
+   ],
+   "Judiciária": [
+    435990546.4,
+    561166793,
+    521426753.18
+   ],
+   "Essencial à Justiça": [
+    290061881.54,
+    384447695,
+    348423736.26
+   ],
+   "Administração": [
+    732048797.51,
+    1071479026.9,
+    825644401.74
+   ],
+   "Segurança Pública": [
+    837596601.73,
+    1192499424,
+    894893844.56
+   ],
+   "Assistência Social": [
+    152820238.93,
+    216433290,
+    162546227.44
+   ],
+   "Previdência Social": [
+    969658280.85,
+    2372955674,
+    979345269.93
+   ],
+   "Saúde": [
+    1910386953.59,
+    2327928936.1,
+    2261715856.55
+   ],
+   "Trabalho": [
+    6990038.6,
+    10565725,
+    7566895.63
+   ],
+   "Educação": [
+    1778666455.1,
+    2306193665,
+    1897023884.7
+   ],
+   "Cultura": [
+    73417638.29,
+    114267985,
+    78843359.85
+   ],
+   "Direitos da Cidadania": [
+    106318567.79,
+    203622762,
+    123269557.1
+   ],
+   "Urbanismo": [
+    368764431.22,
+    455248722,
+    436203732.44
+   ],
+   "Habitação": [
+    10097412.64,
+    13966251,
+    13888177.44
+   ],
+   "Saneamento": [
+    88542157.39,
+    101463292,
+    94850137.92
+   ],
+   "Gestão Ambiental": [
+    10998813.06,
+    20138893,
+    14509959.04
+   ],
+   "Ciência e Tecnologia": [
+    9727652.26,
+    25606862,
+    10792846.33
+   ],
+   "Agricultura": [
+    45789042.14,
+    90661303,
+    68037841.89
+   ],
+   "Organização Agrária": [
+    5140902.34,
+    14243771,
+    5204542.34
+   ],
+   "Indústria": [
+    2742292.7,
+    5389078,
+    3273157.7
+   ],
+   "Comércio e Serviços": [
+    93887779.18,
+    107440159,
+    102278258.67
+   ],
+   "Comunicações": [
+    26254586.39,
+    27235715,
+    26258440.21
+   ],
+   "Energia": [
+    null,
+    145001,
+    100000
+   ],
+   "Transporte": [
+    364373607.15,
+    504032689,
+    412321005.99
+   ],
+   "Desporto e Lazer": [
+    36698285.03,
+    45010177,
+    37912446.15
+   ],
+   "Encargos Especiais": [
+    529614248.58,
+    539675283,
+    530751706.26
+   ]
+  },
+  "rcl:ICMS": 1860303534.3,
+  "rcl:IPVA": 162484095.12,
+  "rcl:Cota-Parte do FPE": 7582523537.8,
+  "rcl:Transferências do FUNDEB": 1194146824.95,
+  "rcl:RECEITAS CORRENTES (I)": 15071129335.03,
+  "rcl:RECEITA CORRENTE LÍQUIDA (III) = (I - II)": 10811589085.91,
+  "dtp": 41.83,
+  "dtp_val": 4531097412.54,
+  "rgf:DÍVIDA CONSOLIDADA - DC (I)": 5575378026.14,
+  "rgf:DÍVIDA CONSOLIDADA LÍQUIDA (DCL) (III) = (I - II)": -1063876867.41,
+  "rgf:% da DCL sobre a RCL AJUSTADA (III/VI)": -9.82,
+  "rgf:Disponibilidade de Caixa Bruta": 7880794582.79,
+  "rgf:Precatórios Posteriores a 05/05/2000 (inclusive) Vencidos e Não Pagos": 463260417.12
+ }
+}
